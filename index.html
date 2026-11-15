@@ -1707,6 +1707,39 @@ function reviewSuggestions(st) {
   if (st.overdue) out.push(`Clear ${st.overdue} overdue to-do${st.overdue > 1 ? 's' : ''}`);
   return out.slice(0, 6);
 }
+// Repeating Calendar events with alerts stand in for push notifications (no server needed).
+const DAY_CODES = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+function nextDayFrom(d, days) { for (let i = 0; i < 7; i++) { const x = addDays(d, i); if (days.includes(parse(x).getDay())) return x; } return d; }
+function remindersForm() {
+  const r = S.settings.reminders || { reviewTime: '18:00', readTime: '09:00', readDays: 'weekdays' };
+  const courseEnd = C() ? addDays(cWeekStart(C().weeks.length), 6) : '';
+  openSheet('Phone reminders', `
+    <p class="small muted" style="margin-top:-6px">These go into your Calendar as repeating events with an alert, so your phone notifies you even when the app is closed. Pick the calendar on the Add screen, then tap <b>Add All</b>.</p>
+    <div class="group-h">🗓️ Sunday weekly review</div>
+    <label class="chk"><input type="checkbox" name="review" checked> Every Sunday at</label>
+    <label class="f" style="margin-top:-6px"><input name="reviewTime" type="time" value="${r.reviewTime}"></label>
+    <div class="group-h">📖 Reading nudge</div>
+    <label class="chk"><input type="checkbox" name="read" checked> Remind me at</label>
+    <div class="f2" style="margin-top:-6px">
+      <label class="f"><input name="readTime" type="time" value="${r.readTime}"></label>
+      <label class="f"><select name="readDays"><option value="weekdays" ${r.readDays === 'weekdays' ? 'selected' : ''}>Weekdays</option><option value="daily" ${r.readDays === 'daily' ? 'selected' : ''}>Every day</option></select></label>
+    </div>
+    <p class="small muted">${courseEnd ? `Stops after ${esc(C().title.split(':')[0])} ends (${fmtDate(courseEnd)}).` : 'Keeps going until you delete it in Calendar.'} To change a time later, delete the old event in Calendar and add it again here.</p>`,
+    f => {
+      S.settings.reminders = { reviewTime: f.reviewTime, readTime: f.readTime, readDays: f.readDays };
+      const evs = [], plus = (t, m) => { const x = (toMin(t) + m) % 1440; return `${pad(Math.floor(x / 60))}:${pad(x % 60)}`; };
+      if (f.review) evs.push({ key: `rem-review-${f.reviewTime}`, title: '🗓️ Weekly review (Life Admin)', date: nextDayFrom(today(), [0]), start: f.reviewTime, end: plus(f.reviewTime, 20),
+        notes: "Open Life Admin → Today → Week in review. See how the week went and pick next week's focus.", rrule: 'FREQ=WEEKLY;BYDAY=SU', alarms: ['PT0M'] });
+      if (f.read) {
+        const days = f.readDays === 'daily' ? [0, 1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5];
+        const until = courseEnd ? `;UNTIL=${courseEnd.replace(/-/g, '')}T235959` : '';
+        evs.push({ key: `rem-read-${f.readTime}-${f.readDays}`, title: `📖 Reading time${C() ? ': ' + C().title.split(':')[0] : ''}`, date: nextDayFrom(today(), days), start: f.readTime, end: plus(f.readTime, 60),
+          notes: "This week's reading and Greek passage are in Life Admin → Study → Reading.", rrule: `FREQ=WEEKLY;BYDAY=${days.map(d => DAY_CODES[d]).join(',')}${until}`, alarms: ['PT0M'] });
+      }
+      if (!evs.length) { toast('Tick at least one reminder'); return false; }
+      setTimeout(() => addToCalendar(evs, 'Reminders'), 60);
+    }, { ok: 'Add to Calendar' });
+}
 function viewReview() {
   const ws = ui.reviewWs || reviewWeekDefault();
   const st = weekStatsFor(ws);
@@ -1743,7 +1776,8 @@ function viewReview() {
       <button type="button" class="btn block" data-a="saveFocus" data-w="${nws}">${focus.length ? 'Update focus' : 'Set focus for next week'}</button>
     </form>
     <p class="small muted" style="margin:8px 0 0">Pick 2 or 3. They'll show on Today all next week.</p>
-  </section>`;
+  </section>
+  <button class="btn sec block" data-a="reminders">🔔 Get a Sunday reminder to do this</button>`;
 }
 function focusTodayRow() {
   const t = today(), ws = weekStart(t), f = S.focus[ws] || [], dow = parse(t).getDay();
@@ -1955,6 +1989,7 @@ function settingsForm() {
       <div class="row"><button type="button" class="btn sec sm grow" data-a="export">Export backup</button>
       <label class="btn sec sm grow" style="text-align:center;display:grid;place-items:center">Restore backup<input type="file" data-a="import" hidden></label></div>
     </div>
+    <button type="button" class="btn sec block" data-a="reminders" style="margin-bottom:12px">🔔 Phone reminders</button>
     <button type="button" class="btn danger block" data-a="reset" style="margin-bottom:12px">Erase all data</button>`,
     f => {
       const cats = f.cats.split('\n').map(s => s.trim()).filter(Boolean);
@@ -2064,6 +2099,7 @@ const ACTIONS = {
   logWeight: weightForm,
   editTargets: targetsForm,
   openReview: el => { ui.reviewWs = el.dataset.v || reviewWeekDefault(); go('review'); },
+  reminders: () => { closeSheet(); setTimeout(remindersForm, 260); },
   reviewWeek: el => { ui.reviewWs = addDays(ui.reviewWs || reviewWeekDefault(), Number(el.dataset.v)); render(); window.scrollTo(0, 0); },
   saveFocus: el => {
     const fm = $('#focusForm'); const picked = [...fm.querySelectorAll('[name=f]:checked')].map(x => x.value);
