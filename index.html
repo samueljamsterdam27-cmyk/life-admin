@@ -1004,7 +1004,7 @@ function nextSession() {
 }
 function viewStudy() {
   const sub = { plotinus: viewPlotinus, course: viewCourse, ideas: viewIdeas }[ui.studySeg] || viewPlotinus;
-  return header('Study', '') + seg('studySeg', [['plotinus', 'Plotinus'], ['course', 'Esoterica'], ['ideas', `Essay ideas${S.ideas.length ? ` (${S.ideas.length})` : ''}`]]) + sub();
+  return header('Study', '') + seg('studySeg', [['plotinus', 'Plotinus'], ['course', 'Reading'], ['ideas', `Essay ideas${S.ideas.length ? ` (${S.ideas.length})` : ''}`]]) + sub();
 }
 function viewPlotinus() {
   const nx = nextSession();
@@ -1031,9 +1031,9 @@ function viewPlotinus() {
       <div class="grow small">${esc(t)}${url ? ` <a href="${url}" target="_blank" rel="noopener" style="color:var(--accent)">open ↗</a>` : ''}</div></li>`).join('')}
   </ul><p class="small muted" style="margin:8px 0 0">Optional. Emilsson or O'Meara for Plotinus in general; the rest on fate and freedom.</p></section>`;
 }
-// course (imported from the esotericism vault)
+// course (imported from Obsidian by Sync Obsidian)
 const C = () => S.course;
-const KIND = { primary: ['Primary', 'good'], secondary: ['Secondary', ''], optional: ['Optional', ''], latin: ['Latin', 'warn'], other: ['', ''] };
+const KIND = { primary: ['Primary', 'good'], secondary: ['Secondary', ''], optional: ['Optional', ''], latin: ['Latin', 'warn'], greek: ['Greek', 'warn'], other: ['', ''] };
 const itemKey = (w, it) => `${w.n}:${it.text.slice(0, 80)}`;
 const itemDone = (w, it) => it.done || !!S.cstate.done[itemKey(w, it)];
 const coreItems = w => w.items.filter(i => i.kind !== 'optional');
@@ -1055,7 +1055,7 @@ const obsLink = note => C() && note ? `obsidian://open?vault=${encodeURIComponen
 const weekRange = n => `${parse(cWeekStart(n)).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })} – ${parse(addDays(cWeekStart(n), 6)).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`;
 
 function courseTodayRow() {
-  if (!C()) return `<div class="wk tap" data-a="goto" data-v="study" data-s="course"><div class="ic">🕯️</div><div class="grow"><div class="t">Esotericism course</div><div class="s muted">Import it from Obsidian to see this week's reading</div></div></div>`;
+  if (!C()) return `<div class="wk tap" data-a="goto" data-v="study" data-s="course"><div class="ic">🕯️</div><div class="grow"><div class="t">Reading programme</div><div class="s muted">Import it from Obsidian to see this week's reading</div></div></div>`;
   const w = focusWeek();
   if (!w) return `<div class="wk tap" data-a="goto" data-v="study" data-s="course"><div class="ic">🕯️</div><div class="grow"><div class="t">${esc(C().title)}: all 10 weeks done</div><div class="s muted">Capstone essay time</div></div></div>`;
   const core = coreItems(w), done = core.filter(i => itemDone(w, i)).length;
@@ -1078,8 +1078,8 @@ function asgLi(a) {
 }
 function viewCourse() {
   const importBtn = `<label class="btn sec block" style="text-align:center;display:grid;place-items:center;margin-top:8px">Import from Files<input type="file" data-a="importIdeas" hidden></label>`;
-  if (!C()) return `<section class="card"><h2>Esotericism course</h2><div class="empty" style="text-align:left">
-    Your course lives in Obsidian (the <b>esotericism</b> vault). To bring it in:<br><br>
+  if (!C()) return `<section class="card"><h2>Reading programme</h2><div class="empty" style="text-align:left">
+    Your programme lives in Obsidian (Ancient › Before Plotinus). To bring it in:<br><br>
     1. On your Mac, double-click <b>Sync Obsidian</b> in Desktop › programs.<br><br>
     2. Tap <b>Import from Files</b> and choose <b>life-admin-sync.json</b> in iCloud Drive › Life Admin.<br><br>
     That brings in the weekly readings, Latin, assignments and books. Re-sync whenever you change the course or write in Submissions.</div>${importBtn}</section>`;
@@ -1177,7 +1177,11 @@ function ideaForm(i) {
 function importIdeas(d) {
   if (!d || !['life-admin-essay-ideas', 'life-admin-sync'].includes(d.kind) || !Array.isArray(d.ideas)) throw new Error('bad');
   let courseMsg = '';
-  if (d.course) { S.course = d.course; S.study.syncAt = d.generated; courseMsg = ` · course: ${d.course.weeks.length} weeks`; }
+  if (d.course) {
+    // A different course replaces the old one's progress (ticks, assignment statuses, plan shifts).
+    if (!S.course || S.course.title !== d.course.title) S.cstate = { done: {}, offset: 0, asg: {}, have: {} };
+    S.course = d.course; S.study.syncAt = d.generated; courseMsg = ` · ${d.course.title.split(':')[0]}: ${d.course.weeks.length} weeks`;
+  }
   let added = 0, updated = 0;
   for (const n of d.ideas) {
     const old = S.ideas.find(x => x.key === n.key);
@@ -1191,18 +1195,22 @@ function importIdeas(d) {
 // ---------- GYM ----------
 const EXERCISES = ['Back squat', 'Bench press', 'Seated cable row', 'Lateral raise', 'Hanging knee raise', 'Romanian deadlift', 'Overhead press', 'Lat pulldown', 'Leg press',
   'Dumbbell curl', 'Triceps pushdown', 'Deadlift', 'Incline dumbbell press', 'Dumbbell bench press', 'Dumbbell row', 'Pull-up', 'Chin-up', 'Push-up', 'Dips', 'Leg curl',
-  'Leg extension', 'Calf raise', 'Hip thrust', 'Bulgarian split squat', 'Goblet squat', 'Face pull', 'Cable fly', 'Hammer curl', 'Barbell row', 'Shoulder press machine', 'Chest press machine'];
+  'Leg extension', 'Calf raise', 'Chest press machine', 'Pec deck', 'Assisted dip', 'Cable lateral raise', 'Forward-leaning lateral raise', 'Shoulder press', 'Triceps extension', 'Hip abduction', 'Ab crunch', 'Hanging leg raise', 'Bicep curl', 'Hip thrust', 'Bulgarian split squat', 'Goblet squat', 'Face pull', 'Cable fly', 'Hammer curl', 'Barbell row', 'Shoulder press machine', 'Chest press machine'];
 const exT = (name, sets, lo, hi, inc) => ({ name, sets, lo, hi, inc });
 const BEGINNER = () => [
   { id: 'A', name: 'Workout A', exercises: [exT('Back squat', 3, 6, 8, 5), exT('Bench press', 3, 6, 8, 2.5), exT('Seated cable row', 3, 8, 10, 2.5), exT('Lateral raise', 2, 12, 15, 1), exT('Hanging knee raise', 2, 10, 15, 0)] },
   { id: 'B', name: 'Workout B', exercises: [exT('Romanian deadlift', 3, 8, 10, 5), exT('Overhead press', 3, 6, 8, 2.5), exT('Lat pulldown', 3, 8, 10, 2.5), exT('Leg press', 2, 10, 12, 5), exT('Dumbbell curl', 2, 10, 12, 1), exT('Triceps pushdown', 2, 10, 12, 2.5)] },
 ];
-const PPL = () => [
-  { id: 'push', name: 'Push', exercises: [exT('Bench press', 3, 6, 8, 2.5), exT('Overhead press', 3, 8, 10, 2.5), exT('Incline dumbbell press', 3, 8, 12, 2), exT('Lateral raise', 3, 12, 15, 1), exT('Triceps pushdown', 3, 10, 12, 2.5)] },
-  { id: 'pull', name: 'Pull', exercises: [exT('Lat pulldown', 3, 8, 10, 2.5), exT('Barbell row', 3, 6, 8, 2.5), exT('Seated cable row', 2, 10, 12, 2.5), exT('Face pull', 2, 12, 15, 2.5), exT('Dumbbell curl', 3, 10, 12, 1), exT('Hammer curl', 2, 10, 12, 1)] },
-  { id: 'legs', name: 'Legs', exercises: [exT('Back squat', 3, 6, 8, 5), exT('Romanian deadlift', 3, 8, 10, 5), exT('Leg press', 3, 10, 12, 5), exT('Leg curl', 3, 10, 12, 2.5), exT('Calf raise', 3, 12, 15, 5), exT('Hanging knee raise', 2, 10, 15, 0)] },
+// The user's own routine (Nov 2026), done in the order Push → Legs → Pull.
+// Assisted dips progress by taking assistance off, hence the negative step.
+const MY_PPL = () => [
+  { id: 'push', name: 'Push', exercises: [exT('Incline dumbbell press', 3, 8, 12, 2), exT('Chest press machine', 3, 8, 12, 2.5), exT('Pec deck', 3, 10, 15, 2.5), exT('Assisted dip', 3, 6, 10, -2.5),
+    exT('Cable lateral raise', 3, 12, 15, 1.25), exT('Forward-leaning lateral raise', 2, 12, 15, 1), exT('Shoulder press', 3, 8, 10, 2.5), exT('Triceps extension', 3, 10, 12, 2.5)] },
+  { id: 'legs', name: 'Legs', exercises: [exT('Leg press', 3, 10, 12, 5), exT('Leg extension', 3, 10, 15, 2.5), exT('Hip abduction', 3, 12, 15, 2.5), exT('Romanian deadlift', 3, 8, 10, 5),
+    exT('Ab crunch', 3, 15, 20, 0), exT('Hanging leg raise', 3, 8, 12, 0)] },
+  { id: 'pull', name: 'Pull', exercises: [exT('Lat pulldown', 3, 8, 10, 2.5), exT('Seated cable row', 3, 8, 12, 2.5), exT('Face pull', 3, 12, 15, 2.5), exT('Bicep curl', 3, 10, 12, 1), exT('Hammer curl', 3, 10, 12, 1)] },
 ];
-const isAB = () => G().templates.length === 2 && G().templates.every(t => t.id === 'A' || t.id === 'B');
+const PLAN_V = 2; // bump when MY_PPL changes so the phone offers the update
 const G = () => S.gym;
 const e1rm = (w, r) => w * (1 + r / 30);
 const fmtKg = w => `${Math.round(w * 100) / 100} kg`;
@@ -1217,13 +1225,16 @@ function suggest(t) {
   const top = Math.max(...last.sets.map(s => s.w || 0));
   const topSets = last.sets.filter(s => (s.w || 0) === top);
   const hit = t.hi && topSets.length >= t.sets && topSets.every(s => s.r >= t.hi);
-  if (hit && t.inc) return { w: top + t.inc, note: `+${t.inc} kg: you hit ${t.hi} reps on every set last time` };
+  if (hit && t.inc > 0) return { w: top + t.inc, up: true, note: `+${t.inc} kg: you hit ${t.hi} reps on every set last time` };
+  if (hit && t.inc < 0) return { w: Math.max(0, top + t.inc), up: true, note: `${-t.inc} kg less assistance: you hit ${t.hi} reps on every set last time` };
   return { w: top || '', note: top ? `Same weight as ${fmtDate(last.date).toLowerCase()}: aim for ${t.hi || 'more'} reps` : `Last time: ${last.sets.map(s => s.r).join(', ')} reps` };
 }
 function nextTemplate() {
   const ts = G().templates; if (!ts.length) return null;
-  const last = [...G().sessions].filter(s => s.tid).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id))[0];
-  const i = last ? ts.findIndex(t => t.id === last.tid) : -1;
+  const last = [...G().sessions].filter(s => ts.some(t => t.id === s.tid)).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id))[0];
+  // "anchor" records a day done outside the app (e.g. today's Push before switching plans).
+  const a = G().anchor, lastTid = a && (!last || a.date >= last.date) ? a.tid : last && last.tid;
+  const i = lastTid ? ts.findIndex(t => t.id === lastTid) : -1;
   return ts[(i + 1) % ts.length];
 }
 function startWorkout(tid, date) {
@@ -1245,6 +1256,7 @@ function finishWorkout() {
     if (prev && best > prev && best > 0) prs++;
   }
   G().sessions.push({ id: a.id, date: a.date, tid: a.tid, name: a.name, mins: a.past ? 0 : Math.round((Date.now() - new Date(a.started)) / 60000), exercises: exs });
+  G().anchor = null; // a real logged workout now decides what's next
   G().active = null; save(); render();
   toast(prs ? `Workout saved · ${prs} new best${prs > 1 ? 's' : ''} 💪` : 'Workout saved 💪');
 }
@@ -1282,10 +1294,10 @@ function viewGym() {
   <section class="card"><div class="stats" style="grid-template-columns:1fr 1fr">
     <div class="stat"><div class="v">${wk}</div><div class="l">workouts this week</div></div>
     <div class="stat"><div class="v">${lastAny ? fmtDate(lastAny) : '—'}</div><div class="l">last workout</div></div></div></section>
-  ${isAB() ? `<section class="card" style="border-color:var(--accent)"><div class="t">Push / Pull / Legs is ready</div><p class="small muted" style="margin:4px 0 10px">Swap the full-body A/B plan for Push (chest, shoulders, triceps), Pull (back, biceps) and Legs. Your history and weights carry over.</p><button class="btn block" data-a="switchPPL">Switch to Push / Pull / Legs</button></section>` : ''}
+  ${(G().planV || 0) < PLAN_V ? `<section class="card" style="border-color:var(--accent)"><div class="t">Your Push / Legs / Pull routine is ready</div><p class="small muted" style="margin:4px 0 10px">Push: incline dumbbell press, chest machine, pec deck, assisted dips, cable and leaning lateral raises, shoulder press, triceps extensions. Legs: leg press, leg extension, abductor, RDL, crunches, hanging leg raises. Pull: lat pulldown, cable row, face pulls, bicep and hammer curls. Your history carries over.</p><button class="btn block" data-a="switchPPL">Use my routine</button></section>` : ''}
   ${nx ? `<section class="card"><h2>Next up <button class="link small" data-a="editTemplates">Edit plan</button></h2>
     <div class="t" style="font-size:18px;font-weight:700;margin-bottom:6px">${esc(nx.name)}</div>
-    <ul class="list">${nx.exercises.map(e => { const sg = suggest(e); return `<li style="min-height:40px;padding:8px 0"><div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${e.sets} × ${e.lo}–${e.hi}${sg.w ? ` · ${fmtKg(sg.w)}` : ''}</div></div>${sg.note.startsWith('+') ? '<span class="pill good">add weight</span>' : ''}</li>`; }).join('')}</ul>
+    <ul class="list">${nx.exercises.map(e => { const sg = suggest(e); return `<li style="min-height:40px;padding:8px 0"><div class="grow"><div class="t">${esc(e.name)}</div><div class="s">${e.sets} × ${e.lo}–${e.hi}${sg.w ? ` · ${fmtKg(sg.w)}` : ''}</div></div>${sg.up ? `<span class="pill good">${e.inc < 0 ? 'less assist' : 'add weight'}</span>` : ''}</li>`; }).join('')}</ul>
     <button class="btn block" data-a="startWorkout" data-t="${esc(nx.id)}" style="margin-top:8px">Start ${esc(nx.name)}</button>
     <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${G().templates.filter(t => t.id !== nx.id).map(t => `<button class="pill" data-a="startWorkout" data-t="${esc(t.id)}">Start ${esc(t.name)}</button>`).join('')}<button class="pill" data-a="startWorkout" data-t="">Empty workout</button></div>
   </section>` : `<button class="btn block" data-a="startWorkout" data-t="">Start an empty workout</button><button class="link" data-a="editTemplates">Set up a plan</button>`}
@@ -1294,7 +1306,7 @@ function viewGym() {
   ${runsCard()}
   ${other.length ? `<section class="card"><h2>Other workouts</h2><ul class="list">${other.slice(0, 12).map(o => `<li class="tap" data-a="editOther" data-id="${o.id}"><div style="font-size:22px">${OTHER_ICON[o.type] || '🏅'}</div>
     <div class="grow"><div class="t">${esc(o.type)}${o.mins ? ` <span class="muted">· ${o.mins} min</span>` : ''}${o.dist ? ` <span class="muted">· ${fmtOtherDist(o)}</span>` : ''}</div><div class="s ellipsis">${fmtDate(o.date)}${o.feel ? ' · ' + FEELS[o.feel - 1] : ''}${o.notes ? ' · ' + esc(o.notes) : ''}</div></div></li>`).join('')}</ul></section>` : ''}
-  ${G().templates.some(t => t.id === 'push') && G().sessions.filter(x => ['push', 'pull', 'legs'].includes(x.tid)).length < 3 ? `<p class="small muted">Push / Pull / Legs: chest, shoulders and triceps; then back and biceps; then legs. Do each once a week with a rest or swim day between (e.g. Mon/Wed/Fri). If you go 6 days a week, the rotation just carries on. When you hit the top of the rep range on every set, the app tells you to add weight next time.</p>` : ''}
+  ${G().templates.some(t => t.id === 'push') && G().sessions.filter(x => ['push', 'pull', 'legs'].includes(x.tid)).length < 3 ? `<p class="small muted">The rotation goes ${G().templates.map(t => esc(t.name)).join(' → ')} and repeats. When you hit the top of the rep range on every set, the app tells you to add weight next time (for assisted dips: take assistance off). Enter the assistance weight for dips, and leave the weight blank for bodyweight moves like leg raises.</p>` : ''}
   ${G().templates.some(t => t.id === 'A') && G().sessions.length < 3 ? `<p class="small muted">The beginner plan: alternate A and B, 3 days a week with a rest day in between (e.g. Mon/Wed/Fri). When you hit the top of the rep range on every set, the app tells you to add weight next time. Use "Edit plan" to change exercises or add your own workouts.</p>` : ''}
   ${ss.length ? `<section class="card"><h2>History</h2><ul class="list">${ss.slice(0, 15).map(s => `<li class="tap" data-a="openSession" data-id="${s.id}"><div class="grow"><div class="t">${esc(s.name)}</div>
     <div class="s ellipsis">${fmtDate(s.date)} · ${s.exercises.length} exercises · ${s.exercises.reduce((n, e) => n + e.sets.length, 0)} sets${s.mins ? ` · ${s.mins} min` : ''}</div></div></li>`).join('')}</ul></section>` : ''}
@@ -1349,7 +1361,7 @@ function sessionForm(s) {
     () => {}, { ok: 'Close', del: () => { G().sessions = G().sessions.filter(x => x !== s); } });
 }
 function templatesForm() {
-  const txt = t => t.exercises.map(e => `${e.name}, ${e.sets} x ${e.lo}-${e.hi}${e.inc ? `, +${e.inc}` : ''}`).join('\n');
+  const txt = t => t.exercises.map(e => `${e.name}, ${e.sets} x ${e.lo}-${e.hi}${e.inc ? `, ${e.inc > 0 ? '+' : ''}${e.inc}` : ''}`).join('\n');
   const ts = G().templates;
   openSheet('Your workouts', `
     <p class="small muted" style="margin-top:-6px">One exercise per line: <b>name, sets x reps, +kg</b>. For example <i>Bench press, 3 x 6-8, +2.5</i> means 3 sets of 6–8 reps; add 2.5 kg once you hit 8 on every set.</p>
@@ -1358,7 +1370,7 @@ function templatesForm() {
     <label class="f"><span>Name</span><input name="nnew" placeholder="e.g. Upper body"></label>
     <label class="f"><textarea name="xnew" rows="4" placeholder="Incline dumbbell press, 3 x 8-12, +2&#10;Pull-up, 3 x 5-8"></textarea></label>
     <p class="small muted">Empty a workout's exercise list to delete it. Workouts rotate in order (A, B, then your own), and "Next up" picks the one after your last.</p>
-    <div class="row" style="gap:12px;flex-wrap:wrap"><button type="button" class="link small" data-a="switchPPL">Switch to Push / Pull / Legs</button><button type="button" class="link small" data-a="resetPlan">Switch to the full-body A/B plan</button></div>`,
+    <div class="row" style="gap:12px;flex-wrap:wrap"><button type="button" class="link small" data-a="switchPPL">Use my Push / Legs / Pull routine</button><button type="button" class="link small" data-a="resetPlan">Switch to the full-body A/B plan</button></div>`,
     f => {
       const parseLines = s => s.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
         const [name, scheme = '', inc = ''] = l.split(',').map(x => x.trim());
@@ -1576,7 +1588,7 @@ function fitnessTodayRows() {
 
 // Fill in defaults that need helpers defined above (DEFAULTS runs before them).
 function ensureFit() {
-  if (!S.gym.templates) S.gym.templates = PPL();
+  if (!S.gym.templates) { S.gym.templates = MY_PPL(); S.gym.planV = PLAN_V; }
   if (!S.gym.other) S.gym.other = [];
   if (!S.focus) S.focus = {};
   if (!S.body.weights) S.body.weights = [{ date: today(), kg: 79.8 }];
@@ -2028,7 +2040,13 @@ const ACTIONS = {
   addOther: () => otherForm(),
   editOther: el => otherForm(G().other.find(o => o.id === el.dataset.id)),
   setOtherType: el => { $('#sheetForm [name=type]').value = el.dataset.v; $('#sheetForm [name=unit]').value = /swim|row/i.test(el.dataset.v) ? 'm' : 'km'; },
-  switchPPL: () => { if (confirm('Replace your workouts with Push / Pull / Legs? Your history and weights are kept.')) { G().templates = PPL(); save(); closeSheet(); render(); toast('Push / Pull / Legs plan set 💪'); } },
+  switchPPL: () => {
+    if (!confirm('Switch to your Push / Legs / Pull routine? Your history and weights are kept.')) return;
+    G().templates = MY_PPL(); G().planV = PLAN_V;
+    const loggedPush = G().sessions.some(s => s.tid === 'push' && s.date >= addDays(today(), -1));
+    if (!loggedPush && confirm('Was your most recent workout a Push day? (Tap OK if so, and Legs will be next.)')) G().anchor = { tid: 'push', date: today() };
+    save(); closeSheet(); render(); toast(`Routine set · next up: ${nextTemplate().name} 💪`);
+  },
   resetPlan: () => { if (confirm('Replace your workouts with the beginner plan (A and B)?')) { G().templates = BEGINNER(); save(); closeSheet(); render(); toast('Beginner plan restored'); } },
   foodAdd: el => foodAddSheet(el.dataset.v, ($('#sheetForm [name=q]') || {}).value || ''),
   foodSearch: () => runFoodSearch(),
