@@ -7,55 +7,66 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Life">
-<meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e202c" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>Life Admin</title>
 <style>
 :root {
-  --bg: #f4f4f1;
-  --card: #ffffff;
-  --ink: #1b1b1a;
-  --muted: #74746f;
-  --line: #e4e4de;
-  --soft: #ececE6;
-  --accent: #2f6f5e;
+  --bg: #e9f4f6;
+  --card: #fbfeff;
+  --ink: #23424d;
+  --muted: #55747e;
+  --line: #dbe9ed;
+  --soft: #e2eff2;
+  --accent: #2c7787;
   --accent-ink: #ffffff;
-  --accent-soft: #dcebe5;
-  --warn: #b5651d;
-  --warn-soft: #f6e7d6;
-  --bad: #b23a3a;
-  --bad-soft: #f5dede;
-  --good: #2f6f5e;
-  --radius: 14px;
-  --tabh: 58px;
+  --accent-soft: #cfe8ec;
+  --warn: #95561f;
+  --warn-soft: #f9e8d5;
+  --bad: #a94654;
+  --bad-soft: #f9e1e4;
+  --good: #236f6d;
+  --water: #a9dbe4;
+  --water2: #6fb7cb;
+  --sand: #f1e2c4;
+  --weed: #6fb59a;
+  --day: var(--water);
+  --shadow: 0 6px 20px rgba(60, 120, 140, .09);
+  --radius: 22px;
+  --tabh: 60px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121212;
-    --card: #1d1d1c;
-    --ink: #ededea;
-    --muted: #9a9a94;
-    --line: #2d2d2b;
-    --soft: #262625;
-    --accent: #6cc2a6;
-    --accent-ink: #0f1a16;
-    --accent-soft: #1f3530;
-    --warn: #e2a463;
-    --warn-soft: #3a2b1c;
-    --bad: #ec7d7d;
-    --bad-soft: #3d2222;
-    --good: #6cc2a6;
+    --bg: #0e202c;
+    --card: #162e3c;
+    --ink: #dcecf0;
+    --muted: #97b4be;
+    --line: #234150;
+    --soft: #1e3a49;
+    --accent: #7cc7d1;
+    --accent-ink: #0d2029;
+    --accent-soft: #214a56;
+    --warn: #ecb683;
+    --warn-soft: #43352a;
+    --bad: #f2a0a7;
+    --bad-soft: #47292f;
+    --good: #8ad8c2;
+    --water: #24566a;
+    --water2: #143a4d;
+    --sand: #4a5a5c;
+    --weed: #3f8571;
+    --shadow: none;
     color-scheme: dark;
   }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
 body {
-  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  font: 16px/1.45 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   padding: env(safe-area-inset-top) 0 calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);
   min-height: 100vh;
   -webkit-text-size-adjust: 100%;
@@ -70,8 +81,8 @@ header.top .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
 .iconbtn { background: var(--card); border: 1px solid var(--line); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; padding: 0; }
 .iconbtn svg { width: 20px; height: 20px; }
 
-.card { background: var(--card); border-radius: var(--radius); padding: 14px; margin: 12px 0; border: 1px solid var(--line); }
-.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 10px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.card { background: var(--card); border-radius: var(--radius); padding: 16px; margin: 14px 0; border: 1px solid transparent; box-shadow: var(--shadow); }
+.card h2 { font-size: 15px; color: var(--muted); margin: 0 0 10px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
 .card h2 a, .card h2 button.link { text-transform: none; letter-spacing: 0; font-size: 14px; }
 .big { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
 .muted { color: var(--muted); }
@@ -81,7 +92,7 @@ header.top .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
 .grow { flex: 1; min-width: 0; }
 .ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.stat { background: var(--soft); border-radius: 10px; padding: 10px; }
+.stat { background: var(--soft); border-radius: 16px; padding: 10px; }
 .stat .v { font-size: 20px; font-weight: 700; }
 .stat .l { font-size: 12px; color: var(--muted); }
 
@@ -100,7 +111,7 @@ header.top .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
 .pill.good { background: var(--accent-soft); color: var(--good); }
 button.pill { border: 0; min-height: 30px; padding: 4px 12px; }
 
-.btn { border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; border-radius: 12px; padding: 12px 16px; min-height: 46px; }
+.btn { border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; border-radius: 16px; padding: 12px 16px; min-height: 46px; }
 .btn.sec { background: var(--soft); color: var(--ink); }
 .btn.danger { background: var(--bad-soft); color: var(--bad); }
 .btn.sm { padding: 6px 12px; min-height: 34px; font-size: 14px; border-radius: 10px; }
@@ -108,11 +119,11 @@ button.pill { border: 0; min-height: 30px; padding: 4px 12px; }
 .link { background: none; border: 0; color: var(--accent); font-weight: 600; padding: 4px 0; }
 
 .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 12px; }
-.quick button { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 4px; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 62px; }
+.quick button { background: var(--card); border: 0; box-shadow: var(--shadow); border-radius: 18px; padding: 10px 4px; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 62px; }
 .quick button span.ic { font-size: 20px; line-height: 1; }
 
-.seg { display: flex; background: var(--soft); border-radius: 10px; padding: 3px; margin: 4px 0 8px; }
-.seg button { flex: 1; border: 0; background: transparent; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--muted); }
+.seg { display: flex; background: var(--soft); border-radius: 16px; padding: 3px; margin: 4px 0 8px; }
+.seg button { flex: 1; border: 0; background: transparent; padding: 8px; border-radius: 13px; font-weight: 600; font-size: 14px; color: var(--muted); }
 .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
 
 .bar { height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden; }
@@ -130,7 +141,7 @@ button.pill { border: 0; min-height: 30px; padding: 4px 12px; }
 .addbar { display: flex; gap: 8px; margin: 4px 0 8px; }
 .addbar input, .addbar select { min-width: 0; }
 input[type=text], input[type=number], input[type=date], input:not([type]), select, textarea {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; width: 100%; font-size: 16px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; min-height: 44px; width: 100%; font-size: 16px;
 }
 input[type=date] { -webkit-appearance: none; appearance: none; }
 textarea { min-height: 70px; resize: vertical; }
@@ -161,7 +172,7 @@ nav.tabs button.on { color: var(--accent); }
 
 .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .scrim.on { opacity: 1; pointer-events: auto; }
-.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg); border-radius: 18px 18px 0 0; max-height: 92vh; overflow-y: auto; transform: translateY(105%); transition: transform .25s ease; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; -webkit-overflow-scrolling: touch; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg); border-radius: 28px 28px 0 0; max-height: 92vh; overflow-y: auto; transform: translateY(105%); transition: transform .25s ease; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; -webkit-overflow-scrolling: touch; }
 .sheet.on { transform: none; }
 .sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 4px auto 10px; }
 .sheet h3 { margin: 0 0 14px; font-size: 20px; }
@@ -184,16 +195,156 @@ nav.tabs button.on { color: var(--accent); }
 a.btn { display: block; text-align: center; text-decoration: none; }
 .toast { position: fixed; left: 50%; bottom: calc(var(--tabh) + env(safe-area-inset-bottom) + 14px); transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; opacity: 0; transition: all .2s; z-index: 30; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
 .toast.on { opacity: 1; transform: translateX(-50%); }
+
+/* ---------- the sea ---------- */
+[hidden] { display: none !important; }
+#sea { position: relative; height: 216px; max-width: 592px; margin: 0 auto; overflow: hidden; container-type: inline-size; border-radius: 0 0 36px 36px;
+  background: linear-gradient(color-mix(in srgb, var(--day) 55%, var(--water)), var(--water2)); }
+#sea .rays { position: absolute; inset: -20% -10%; background: repeating-linear-gradient(105deg, transparent 0 46px, rgba(255,255,255,.13) 46px 74px, transparent 74px 120px); -webkit-mask: linear-gradient(#000, transparent 75%); mask: linear-gradient(#000, transparent 75%); animation: rays 16s ease-in-out infinite alternate; }
+#sea .floor { position: absolute; left: 0; bottom: 0; width: 100%; height: 46px; fill: var(--sand); }
+#sea .floor path:first-child { opacity: .55; }
+#sea .weed { position: absolute; bottom: 8px; width: 38px; height: 76px; fill: none; stroke: var(--weed); stroke-width: 5; stroke-linecap: round; opacity: .75; transform-origin: 50% 100%; animation: sway 7s ease-in-out infinite alternate; }
+#sea .w1 { left: 2%; } #sea .w2 { right: 3%; animation-delay: -3s; animation-duration: 9s; }
+#sea .bub i { position: absolute; bottom: -12px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.75); animation: rise 13s linear infinite; }
+#sea .bub i:nth-child(1) { left: 12%; } #sea .bub i:nth-child(2) { left: 31%; width: 5px; height: 5px; animation-delay: -4s; }
+#sea .bub i:nth-child(3) { left: 47%; animation-delay: -9s; animation-duration: 16s; } #sea .bub i:nth-child(4) { left: 64%; width: 6px; height: 6px; animation-delay: -2s; }
+#sea .bub i:nth-child(5) { left: 79%; width: 11px; height: 11px; animation-delay: -7s; animation-duration: 18s; } #sea .bub i:nth-child(6) { left: 91%; width: 5px; height: 5px; animation-delay: -11s; }
+#sea .shoal { position: absolute; top: 26px; left: 0; width: 84px; opacity: 0; transition: opacity 2s; animation: cross 26s linear infinite; }
+#sea.all .shoal { opacity: 1; }
+#swim { position: absolute; inset: 0; }
+.sl { position: absolute; bottom: 22px; width: var(--w); margin-left: calc(var(--w) / -2); }
+.sl b { position: absolute; top: calc(100% + 1px); left: 50%; transform: translateX(-50%); font-size: 11px; line-height: 1; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.sl .up { transition: transform 3.2s cubic-bezier(.4, 0, .2, 1); }
+.sl svg { transition: opacity 1.5s; opacity: .8; }
+.sl.awake .up { transform: translateY(var(--lift)); }
+.sl.awake svg { opacity: 1; }
+/* asleep: potter about on the seabed; awake: roam the whole sea */
+.sl .sw { animation: potter 14s ease-in-out infinite; animation-delay: calc(var(--dy) * -1); }
+.sl.awake .sw { animation: swim var(--dur) ease-in-out infinite; }
+.sl.awake .dr { animation: drift var(--dy) ease-in-out infinite; }
+.sl.awake .fl { animation: face var(--dur) linear infinite; }
+.sl .bo { animation: breathe 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.sl.awake .bo { animation: bob 4.5s ease-in-out infinite; }
+@keyframes rays { to { transform: translateX(6%); } }
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .9; } 50% { transform: translate(7px, -115px); } 90% { opacity: .7; } 100% { transform: translate(-4px, -230px); opacity: 0; } }
+@keyframes cross { from { transform: translateX(-100px); } to { transform: translateX(calc(100cqw + 20px)); } }
+@keyframes swim { 25% { transform: translateX(var(--r)); } 75% { transform: translateX(var(--l)); } }
+@keyframes potter { 20%, 30% { transform: translateX(9px); } 70%, 80% { transform: translateX(-9px); } }
+@keyframes drift { 30% { transform: translateY(-16px); } 75% { transform: translateY(16px); } }
+@keyframes face { 0%, 24% { transform: scaleX(var(--f)); } 27%, 74% { transform: scaleX(calc(var(--f) * -1)); } 77%, 100% { transform: scaleX(var(--f)); } }
+@keyframes bob { 50% { transform: translateY(var(--bob, -9px)) rotate(-3deg); } }
+@keyframes breathe { 50% { transform: translateY(-4px) scale(1.04, .97) rotate(2deg); } }
+
+.cr { display: block; width: 100%; overflow: visible; }
+.cr.mini { width: 34px; height: 32px; flex: none; }
+.wk .cr.mini { width: 28px; height: 26px; }
+.cr .eo { display: none; } .cr.awake .eo { display: inline; } .cr.awake .ec { display: none; }
+.cr [class^="m-"] { transform-box: fill-box; }
+.awake .eo { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
+.cr .m-tail { transform-origin: 100% 60%; animation: wag 4.3s ease-in-out infinite alternate; }
+.cr .m-fin, .cr .m-flip { transform-origin: 80% 0; animation: paddle 3.8s ease-in-out infinite alternate; }
+.cr .m-back { transform-origin: 100% 0; animation: paddle 3.8s ease-in-out infinite alternate-reverse; }
+.cr .m-clawl { transform-origin: 90% 100%; animation: wag 2.6s ease-in-out infinite alternate; }
+.cr .m-clawr { transform-origin: 10% 100%; animation: wag 2.6s ease-in-out infinite alternate-reverse; }
+.cr .m-bell { transform-origin: 50% 0; animation: pulse 5.8s ease-in-out infinite; }
+.cr .m-tent { transform-origin: 50% 0; animation: tent 5.8s ease-in-out infinite; }
+.cr .m-arm1, .cr .m-arm2 { transform-origin: 100% 0; animation: wag 4.8s ease-in-out infinite alternate; }
+.cr .m-arm3, .cr .m-arm4 { transform-origin: 0 0; animation: wag 4.8s ease-in-out infinite alternate-reverse; }
+.awake .m-tail { transform-origin: 100% 60%; animation: wag 1.8s ease-in-out infinite alternate; }
+.awake .m-fin, .awake .m-flip { transform-origin: 80% 0; animation: paddle 1.6s ease-in-out infinite alternate; }
+.awake .m-back { transform-origin: 100% 0; animation: paddle 1.6s ease-in-out infinite alternate-reverse; }
+.awake .m-clawl { transform-origin: 90% 100%; animation: wag 1.1s ease-in-out infinite alternate; }
+.awake .m-clawr { transform-origin: 10% 100%; animation: wag 1.1s ease-in-out infinite alternate-reverse; }
+.awake .m-bell { transform-origin: 50% 0; animation: pulse 2.4s ease-in-out infinite; }
+.awake .m-tent { transform-origin: 50% 0; animation: tent 2.4s ease-in-out infinite; }
+.awake .m-arm1, .awake .m-arm2 { transform-origin: 100% 0; animation: wag 2s ease-in-out infinite alternate; }
+.awake .m-arm3, .awake .m-arm4 { transform-origin: 0 0; animation: wag 2s ease-in-out infinite alternate-reverse; }
+.m-spout { opacity: 0; } .awake .m-spout { transform-origin: 50% 100%; animation: spout 5s ease-out infinite; }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+@keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes paddle { from { transform: rotate(-14deg); } to { transform: rotate(22deg); } }
+@keyframes pulse { 50% { transform: scale(1.06, .92); } }
+@keyframes tent { 50% { transform: scaleY(1.12) skewX(4deg); } }
+@keyframes spout { 0%, 55% { opacity: 0; transform: scaleY(.2); } 68% { opacity: 1; transform: scaleY(1); } 85%, 100% { opacity: 0; transform: scaleY(1.1); } }
+
+/* ---------- habits ---------- */
+.hab-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 10px 4px; }
+.hab { background: none; border: 0; padding: 0; font-size: 12px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 6px; line-height: 1.2; }
+.hab-c { position: relative; width: 56px; height: 56px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; transition: background .4s; }
+.hab-c .cr { width: 40px; opacity: .65; transition: opacity .4s; }
+.hab.on .cr, .cr.mini.awake { animation: bob 3.6s ease-in-out infinite; --bob: -3px; }
+.hab.on { color: var(--ink); } .hab.on .hab-c { background: var(--accent-soft); } .hab.on .cr { opacity: 1; }
+.hab-c i { position: absolute; right: -2px; bottom: -2px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; border: 2px solid var(--card); }
+.hab-c i svg { width: 11px; height: 11px; }
+.navrow { margin: 4px 0; }
+.navrow .link { min-height: 44px; }
+.hw + .hw { margin-top: 20px; }
+.hw-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+.hw-days button { background: none; border: 0; padding: 0; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.hw-days i { font-style: normal; width: 38px; height: 38px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 13px; transition: background .3s; }
+.hw-days i svg { width: 16px; height: 16px; }
+.hw-days .on i { background: var(--accent); color: var(--accent-ink); }
+.hw-days .now i { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
+.hw-days button:disabled { opacity: .4; cursor: default; }
+.tw { margin-bottom: 12px; }
+.tw-c { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 4px; }
+.tw-c button { border: 0; padding: 0; height: 28px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--accent) calc(var(--p) * .45), var(--soft)); }
+.tw-c .full { background: var(--accent); color: var(--accent-ink); }
+.cr-pick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.cr-pick input, .sws.pick input { position: absolute; opacity: 0; }
+.cr-pick span { display: block; padding: 6px 4px; border-radius: 14px; border: 2px solid transparent; }
+.cr-pick input:checked + span { background: var(--accent-soft); border-color: var(--accent); }
+.cr-pick input:focus-visible + span, .sws.pick input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- day colours ---------- */
+.sws { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 4px; }
+.sws button, .sws label { background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.sws span { width: 46px; height: 46px; border-radius: 50%; transition: transform .2s; }
+.sws button:active span { transform: scale(.9); }
+.sws input:checked + span { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink); }
+.sw-big { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+.dot { width: 26px; height: 26px; border-radius: 50%; flex: none; }
+.wkc { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.wkc button { border: 0; border-radius: 16px; background: var(--soft); color: var(--muted); padding: 10px 0; min-height: 68px; font-size: 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+.wkc b { font-size: 12px; font-weight: 600; opacity: .8; }
+.mg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.mg b { text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+.mg button { border: 0; padding: 0; aspect-ratio: 1; border-radius: 13px; background: var(--soft); color: var(--muted); font-size: 13px; }
+.mg .now, .wkc .now { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
+.mg button:disabled, .wkc button:disabled { opacity: .4; cursor: default; }
+.mg.mini { gap: 2px; } .mg.mini i { aspect-ratio: 1; border-radius: 3px; background: var(--soft); }
+.yr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; align-items: start; }
+.yr button { border: 0; background: none; padding: 0; text-align: left; font-size: 13px; }
+.yr b { display: block; margin-bottom: 5px; font-weight: 600; } .yr button:disabled { opacity: .45; }
+.mix { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; margin-top: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; }
+.legend span { display: flex; align-items: center; gap: 6px; } .legend i { width: 12px; height: 12px; border-radius: 50%; } .legend b { font-weight: 600; }
+
+/* a calm animal beside each page title */
+header.top .pal { width: 52px; animation: bob 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  #sea *, .cr *, header.top .pal { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
+<div id="sea" aria-hidden="true">
+  <div class="rays"></div>
+  <div class="bub"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="floor" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 34c60-16 120-16 190-4s140 10 210-8v38H0z"/><path d="M0 46c80-10 150-4 220 0s120 2 180-6v20H0z"/></svg>
+  <svg class="weed w1" viewBox="0 0 40 80"><path d="M12 80c-6-18 8-26 2-44S16 14 14 4M26 80c6-14-6-22 0-38s-2-18 0-26"/></svg>
+  <svg class="weed w2" viewBox="0 0 40 80"><path d="M10 80c-4-14 6-20 2-34M24 80c-6-20 8-30 2-48s4-18 0-28"/></svg>
+  <div class="shoal"><svg viewBox="0 0 90 40"><g fill="#fff" opacity=".7"><path d="M8 12c6-5 13-5 18 0-5 5-12 5-18 0zM8 12L2 8v8z"/><path d="M38 24c6-5 13-5 18 0-5 5-12 5-18 0zM38 24l-6-4v8z"/><path d="M58 9c6-5 13-5 18 0-5 5-12 5-18 0zM58 9l-6-4v8z"/></g></svg></div>
+  <div id="swim"></div>
+</div>
 <main id="app"></main>
 
 <nav class="tabs" id="tabs">
   <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
-  <button data-tab="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10h.01M18 15h.01"/></svg>Money</button>
+  <button data-tab="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c3-5 7-6.500 10.500-6.500 2.500 2 4 4.200 4 6.500s-1.500 4.500-4 6.500C11 18.500 7 17 4 12z" transform="matrix(-1 0 0 1 22 0)"/><path d="M18 12l4-3.500v7z"/><path d="M8 11h.01"/></svg>Habits</button>
   <button data-tab="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="17" cy="20.5" r="1"/></svg>Food</button>
-  <button data-tab="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>Study</button>
   <button data-tab="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>Life</button>
 </nav>
 
@@ -212,12 +363,8 @@ const DEFAULTS = () => ({
   settings: {
     name: '',
     unit: 'mi',
-    currency: '$',
-    categories: ['Groceries', 'Dining out', 'Transport', 'Shopping', 'Bills', 'Subscriptions', 'Fun', 'Health', 'Other'],
     body: { height: 183, age: 27, sex: 'male', activity: 1.5, surplus: 250, protein: 1.8 },
   },
-  expenses: [],
-  bills: [],
   grocery: [],
   pantry: [],
   runs: [],
@@ -225,20 +372,20 @@ const DEFAULTS = () => ({
   chores: [],
   shifts: [],
   pieces: [],
-  ideas: [],
-  study: { read: {}, bg: {}, chair: {} },
-  course: null,
-  cstate: { done: {}, offset: 0, asg: {}, have: {} },
   cal: {},
   gym: { templates: null, sessions: [], active: null, other: [] },
   food: { log: [], saved: [], kcal: 0, p: 0 },
   body: { weights: null },
   focus: {},
+  habits: null,
+  habitLog: {},
+  moods: {},
 });
 
+// Sections since removed (money, study) stay in S and in backups, just unused, so nothing saved is lost.
 function merge(d) {
   const base = DEFAULTS();
-  return { ...base, ...d, settings: { ...base.settings, ...(d.settings || {}) }, study: { ...base.study, ...(d.study || {}) }, cstate: { ...base.cstate, ...(d.cstate || {}) } };
+  return { ...base, ...d, settings: { ...base.settings, ...(d.settings || {}) } };
 }
 function load() {
   try {
@@ -275,12 +422,6 @@ function addMonths(s, n, anchor) {
   t.setDate(Math.min(day, last));
   return iso(t);
 }
-const money = n => {
-  const neg = n < 0; n = Math.abs(n);
-  const s = n.toLocaleString(undefined, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-  return (neg ? '-' : '') + S.settings.currency + s;
-};
-const money2 = n => S.settings.currency + Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const monthKey = s => s.slice(0, 7);
 const monthName = k => { const [y, m] = k.split('-').map(Number); return new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }); };
 const fmtDate = s => {
@@ -361,17 +502,11 @@ function addToCalendar(events, label) {
   toast(`${events.length} event${events.length === 1 ? '' : 's'} sent to Calendar`);
 }
 const shiftEvent = s => ({ key: `shift-${s.id}-${s.date}-${s.start}-${s.end}`, title: '☕ Café shift', date: s.date, start: s.start, end: s.end, notes: s.note, alarms: ['-PT1H'] });
-const sessionEvent = s => ({ key: `plotinus-${s.date}`, title: `📜 Plotinus: ${s.label}${S.study.chair[s.date] ? ' (chairing)' : ''}`, date: s.date, start: '11:00', end: '13:00',
-  location: PLOTINUS.where, notes: `${PLOTINUS.text}, ${PLOTINUS.trans}. ${s.label === 'Catch-up' ? 'Catch-up session.' : `Read ${s.label.toLowerCase()} beforehand.`}`, alarms: ['-P1D', '-PT1H'] });
-const asgEvent = a => ({ key: `asg-${a.n}-${asgDue(a)}`, title: `✍️ A${a.n} due: ${a.title}`, date: asgDue(a), allDay: true, notes: `${a.length}. ${a.prompt}`, alarms: ['-P2DT15H', '-PT15H'] });
 const taskEvent = x => x.time
   ? { key: `task-${x.id}-${x.due}-${x.time}`, title: `✅ ${x.title}`, date: x.due, start: x.time, end: `${pad(Math.floor((toMin(x.time) + 30) % 1440 / 60))}:${pad((toMin(x.time) + 30) % 60)}`, notes: x.notes, alarms: ['PT0M'] }
   : { key: `task-${x.id}-${x.due}`, title: `✅ ${x.title}`, date: x.due, allDay: true, notes: x.notes, alarms: ['PT9H'] };
-const BILL_RRULE = { weekly: 'FREQ=WEEKLY', biweekly: 'FREQ=WEEKLY;INTERVAL=2', monthly: 'FREQ=MONTHLY', quarterly: 'FREQ=MONTHLY;INTERVAL=3', yearly: 'FREQ=YEARLY' };
-const billEvent = b => ({ key: `bill-${b.id}-${b.amount}-${b.freq}`, title: `💸 ${b.name} ${money2(b.amount)}${b.autopay ? ' (autopay)' : ''}`, date: b.next, allDay: true, rrule: BILL_RRULE[b.freq] || BILL_RRULE.monthly, alarms: ['-PT15H'] });
 // Only the events not yet sent; once everything has been sent, offer all of them again.
 function newOrAll(evs) { const fresh = evs.filter(e => !S.cal[e.key]); return fresh.length ? { fresh: true, list: fresh } : { fresh: false, list: evs }; }
-const openAsgEvents = () => C().assignments.filter(a => asgStatus(a) !== 'assessed').map(asgEvent);
 const calBtn = (action, label, extra = '') => `<button type="button" class="btn sec block" data-a="${action}" ${extra} style="margin:4px 0 8px">📅 ${label}</button>`;
 
 let toastT;
@@ -380,32 +515,9 @@ function toast(msg) {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200);
 }
 
-// ---------- bills logic ----------
-function nextDue(b) {
-  if (b.freq === 'weekly') return addDays(b.next, 7);
-  if (b.freq === 'biweekly') return addDays(b.next, 14);
-  if (b.freq === 'quarterly') return addMonths(b.next, 3, b.anchor);
-  if (b.freq === 'yearly') return addMonths(b.next, 12, b.anchor);
-  return addMonths(b.next, 1, b.anchor);
-}
-const perMonth = b => ({ weekly: 52 / 12, biweekly: 26 / 12, monthly: 1, quarterly: 1 / 3, yearly: 1 / 12 }[b.freq] || 1) * b.amount;
-function payBill(b, silent) {
-  S.expenses.push({ id: uid(), date: b.next <= today() ? b.next : today(), amount: b.amount, cat: b.kind === 'sub' ? 'Subscriptions' : 'Bills', note: b.name, bill: b.id });
-  b.next = nextDue(b);
-  if (!silent) toast(`${b.name} paid · next ${fmtDate(b.next)}`);
-}
-function runAutopay() {
-  let n = 0;
-  for (const b of S.bills) {
-    let guard = 0;
-    while (b.autopay && b.next <= today() && guard++ < 24) { payBill(b, true); n++; }
-  }
-  if (n) save();
-}
-
 // ---------- state / routing ----------
-const ui = { tab: 'today', moneySeg: 'spend', foodSeg: 'list', taskSeg: 'todo', studySeg: 'plotinus', lifeSeg: 'gym', month: monthKey(today()), showDone: false, showPast: false };
-try { Object.assign(ui, JSON.parse(sessionStorage.getItem('la.ui') || '{}'), { month: monthKey(today()) }); } catch (e) {}
+const ui = { tab: 'today', habitSeg: 'habits', colourSeg: 'month', foodSeg: 'list', taskSeg: 'todo', lifeSeg: 'gym', showDone: false, showPast: false };
+try { Object.assign(ui, JSON.parse(sessionStorage.getItem('la.ui') || '{}')); } catch (e) {}
 
 function go(tab, segKey, segVal) {
   if (tab === 'runs' || tab === 'tasks') { segKey = 'lifeSeg'; segVal = tab === 'runs' ? 'gym' : tab; tab = 'life'; }
@@ -415,9 +527,10 @@ function go(tab, segKey, segVal) {
 function render() {
   ensureFit();
   if (!VIEWS[ui.tab]) ui.tab = 'today';
-  try { sessionStorage.setItem('la.ui', JSON.stringify({ tab: ui.tab, moneySeg: ui.moneySeg, foodSeg: ui.foodSeg, taskSeg: ui.taskSeg, studySeg: ui.studySeg, lifeSeg: ui.lifeSeg })); } catch (e) {}
+  try { sessionStorage.setItem('la.ui', JSON.stringify({ tab: ui.tab, habitSeg: ui.habitSeg, colourSeg: ui.colourSeg, foodSeg: ui.foodSeg, taskSeg: ui.taskSeg, lifeSeg: ui.lifeSeg })); } catch (e) {}
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === ui.tab));
   $('#app').innerHTML = VIEWS[ui.tab]();
+  updateSea();
 }
 
 function header(title, sub, right = '') {
@@ -436,14 +549,6 @@ function weekCard() {
     rows.push(`<div class="wk tap" data-a="goto" data-v="life" data-s="shifts"><div class="ic">☕</div><div class="grow"><div class="t">Next shift: ${fmtDate(sh.date)} · ${sh.start}–${sh.end}</div>
       <div class="s muted">${wkHours ? `${fmtHours(wkHours)} this week` : ''}${clashText(sh) ? ` <span class="pill bad">${clashText(sh)}</span>` : ''}</div></div></div>`);
   }
-  const ses = nextSession();
-  if (ses) {
-    const read = S.study.read[ses.date];
-    rows.push(`<div class="wk"><div class="ic">📜</div><div class="grow tap" data-a="goto" data-v="study" data-s="plotinus"><div class="t">Plotinus ${fmtDate(ses.date).toLowerCase() === 'today' ? 'today' : fmtDate(ses.date)}: ${ses.label}</div>
-      <div class="s muted">${PLOTINUS.text}${S.study.chair[ses.date] ? ' · <b>you\'re chairing</b>' : ''}</div></div>
-      ${ses.label === 'Catch-up' ? '' : `<button class="check ${read ? 'on' : ''}" data-a="readCh" data-d="${ses.date}" aria-label="Mark read">${read ? ICON_CHECK : ''}</button>`}</div>`);
-  }
-  rows.push(courseTodayRow());
   const pieces = S.pieces.filter(p => curStage(p));
   if (pieces.length) {
     const p = [...pieces].sort((a, b) => pieceUrgency(b) - pieceUrgency(a))[0];
@@ -463,10 +568,6 @@ function viewToday() {
 
   // due soon
   const items = [];
-  for (const b of S.bills) if (diffDays(b.next, t) <= 7) items.push({ d: b.next, html: `
-    <li><div class="grow"><div class="t ellipsis">${esc(b.name)}</div><div class="s">${money2(b.amount)}${b.autopay ? ' · autopay' : ''}</div></div>
-    <span class="pill ${dueLabel(b.next).c}">${dueLabel(b.next).t}</span>
-    ${b.autopay ? '' : `<button class="btn sm" data-a="paybill" data-id="${b.id}">Paid</button>`}</li>` });
   for (const x of S.tasks) if (!x.done && x.due && diffDays(x.due, t) <= 1) items.push({ d: x.due, html: `
     <li><button class="check" data-a="task" data-id="${x.id}"></button><div class="grow"><div class="t">${esc(x.title)}</div></div>
     <span class="pill ${dueLabel(x.due).c}">${dueLabel(x.due).t}</span></li>` });
@@ -474,16 +575,6 @@ function viewToday() {
     <li><div class="grow"><div class="t">${esc(c.title)}</div><div class="s">Every ${c.every} days</div></div>
     <span class="pill ${dueLabel(d).c}">${dueLabel(d).t}</span><button class="btn sm sec" data-a="chore" data-id="${c.id}">Done</button></li>` }); }
   items.sort((a, b) => a.d < b.d ? -1 : 1);
-
-  // money
-  const mk = monthKey(t);
-  const monthExp = S.expenses.filter(e => monthKey(e.date) === mk);
-  const spent = monthExp.reduce((a, e) => a + e.amount, 0);
-  const byCat = {};
-  monthExp.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.amount);
-  const top = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  const endOfMonth = iso(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0));
-  const billsLeft = S.bills.filter(b => b.next <= endOfMonth).reduce((a, b) => a + b.amount, 0);
 
   // runs
   const ws = weekStart(t);
@@ -499,8 +590,10 @@ function viewToday() {
   return `
   ${header(`${greet}${name}`, dateStr, `<button class="iconbtn" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`)}
 
+  ${habitsTodayCard()}
+  ${colourTodayCard()}
+
   <div class="quick">
-    <button data-a="addExpense"><span class="ic">💸</span>Expense</button>
     <button data-a="addRun"><span class="ic">🏃</span>Run</button>
     <button data-a="quickGrocery"><span class="ic">🛒</span>Grocery</button>
     <button data-a="addTask"><span class="ic">✅</span>To-do</button>
@@ -515,13 +608,6 @@ function viewToday() {
   <section class="card">
     <h2>Needs attention</h2>
     ${items.length ? `<ul class="list">${items.map(i => i.html).join('')}</ul>` : `<div class="empty">You're all caught up. Nothing due this week.</div>`}
-  </section>
-
-  <section class="card tap" data-a="goto" data-v="money">
-    <h2>Spent in ${new Date().toLocaleDateString(undefined, { month: 'long' })} <span class="link">Money ›</span></h2>
-    <div class="big">${money(spent)}</div>
-    <div class="small muted">${billsLeft ? `${money(billsLeft)} in bills still due this month` : 'No more bills due this month'}</div>
-    ${top.map(([c, v]) => `<div class="catrow"><span>${esc(c)}</span><span class="amt">${money(v)}</span><div class="bar"><i style="width:${spent ? v / spent * 100 : 0}%"></i></div></div>`).join('')}
   </section>
 
   <section class="card tap" data-a="goto" data-v="runs">
@@ -543,73 +629,9 @@ function viewToday() {
   <button class="btn sec block" data-a="openReview" style="margin-top:4px">🗓️ Week in review</button>`;
 }
 
-// ---------- MONEY ----------
-function viewMoney() {
-  return header('Money', '') + seg('moneySeg', [['spend', 'Spending'], ['bills', 'Bills & subs']]) +
-    (ui.moneySeg === 'spend' ? viewSpend() : viewBills());
-}
-function viewSpend() {
-  const mk = ui.month;
-  const exp = S.expenses.filter(e => monthKey(e.date) === mk).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
-  const total = exp.reduce((a, e) => a + e.amount, 0);
-  const [y, m] = mk.split('-').map(Number);
-  const prevKey = `${m === 1 ? y - 1 : y}-${pad(m === 1 ? 12 : m - 1)}`;
-  const prevTotal = S.expenses.filter(e => monthKey(e.date) === prevKey).reduce((a, e) => a + e.amount, 0);
-  const byCat = {};
-  exp.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.amount);
-  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-  const isCur = mk === monthKey(today());
-
-  const groups = {};
-  exp.forEach(e => (groups[e.date] = groups[e.date] || []).push(e));
-
-  return `
-  <section class="card">
-    <div class="row between">
-      <button class="link" data-a="month" data-v="-1">‹ Prev</button>
-      <strong>${monthName(mk)}</strong>
-      <button class="link" data-a="month" data-v="1" ${isCur ? 'style="visibility:hidden"' : ''}>Next ›</button>
-    </div>
-    <div class="big" style="margin-top:10px">${money(total)}</div>
-    <div class="small muted">${prevTotal ? `${money(prevTotal)} last month` : '&nbsp;'}</div>
-    ${cats.map(([c, v]) => `<div class="catrow"><span>${esc(c)}</span><span class="amt">${money(v)} <span class="muted small">${Math.round(v / total * 100)}%</span></span><div class="bar"><i style="width:${v / cats[0][1] * 100}%"></i></div></div>`).join('')}
-  </section>
-  <button class="btn block" data-a="addExpense">+ Log expense</button>
-  <section class="card">
-    ${exp.length ? Object.keys(groups).map(d => `<div class="group-h">${fmtDate(d)}</div><ul class="list">${groups[d].map(e => `
-      <li class="tap" data-a="editExpense" data-id="${e.id}"><div class="grow"><div class="t ellipsis">${esc(e.note || e.cat)}</div><div class="s">${esc(e.cat)}</div></div><span class="amt">${money2(e.amount)}</span></li>`).join('')}</ul>`).join('')
-      : '<div class="empty">No spending logged this month.</div>'}
-  </section>`;
-}
-function viewBills() {
-  const bills = [...S.bills].sort((a, b) => a.next.localeCompare(b.next));
-  const subs = S.bills.filter(b => b.kind === 'sub');
-  const monthlyAll = S.bills.reduce((a, b) => a + perMonth(b), 0);
-  const monthlySubs = subs.reduce((a, b) => a + perMonth(b), 0);
-  return `
-  <section class="card">
-    <div class="stats" style="grid-template-columns:1fr 1fr">
-      <div class="stat"><div class="v">${money(Math.round(monthlyAll))}</div><div class="l">fixed costs / month</div></div>
-      <div class="stat"><div class="v">${money(Math.round(monthlySubs))}</div><div class="l">subscriptions / month</div></div>
-    </div>
-    ${subs.length ? `<div class="small muted" style="margin-top:8px">Subscriptions cost about ${money(Math.round(monthlySubs * 12))} a year.</div>` : ''}
-  </section>
-  <button class="btn block" data-a="addBill">+ Add bill or subscription</button>
-  ${S.bills.length ? calBtn('calBills', newOrAll(S.bills.map(billEvent)).fresh ? `Add ${newOrAll(S.bills.map(billEvent)).list.length} bill${newOrAll(S.bills.map(billEvent)).list.length === 1 ? '' : 's'} to Calendar (repeating)` : 'Add bills to Calendar again') : ''}
-  <section class="card">
-    ${bills.length ? `<ul class="list">${bills.map(b => { const dl = dueLabel(b.next); return `
-      <li><div class="grow tap" data-a="editBill" data-id="${b.id}"><div class="t ellipsis">${esc(b.name)} ${b.kind === 'sub' ? '<span class="pill">sub</span>' : ''}</div>
-      <div class="s">${money2(b.amount)} ${b.freq}${b.autopay ? ' · autopay' : ''}</div></div>
-      <span class="pill ${dl.c}">${dl.t}</span>
-      ${b.autopay ? '' : `<button class="btn sm ${diffDays(b.next, today()) <= 7 ? '' : 'sec'}" data-a="paybill" data-id="${b.id}">Paid</button>`}</li>`; }).join('')}</ul>`
-      : '<div class="empty">Add rent, phone, utilities, Spotify, Netflix, gym and so on. You\'ll see what\'s due and what it all costs per month.</div>'}
-  </section>
-  <p class="small muted">Tapping <b>Paid</b> logs it as spending and moves the due date forward. Autopay items do that automatically on the due date.</p>`;
-}
-
 // ---------- FOOD ----------
 function viewFood() {
-  return header('Food', '') + seg('foodSeg', [['eat', 'Nutrition'], ['list', `Grocery list${S.grocery.length ? ` (${S.grocery.filter(g => !g.done).length})` : ''}`], ['pantry', 'Pantry']]) +
+  return header('Food', '', `<div class="pal">${creature('fish', 'awake')}</div>`) + seg('foodSeg', [['eat', 'Nutrition'], ['list', `Grocery list${S.grocery.length ? ` (${S.grocery.filter(g => !g.done).length})` : ''}`], ['pantry', 'Pantry']]) +
     (ui.foodSeg === 'eat' ? viewEat() : ui.foodSeg === 'list' ? viewList() : viewPantry());
 }
 function aisleSelect(name, val) {
@@ -746,7 +768,7 @@ function viewChores() {
 function viewLife() {
   if (!['gym', 'piano', 'shifts', 'tasks'].includes(ui.lifeSeg)) ui.lifeSeg = 'gym';
   const sub = { gym: viewGym, piano: viewPiano, shifts: viewShifts, tasks: viewTasks }[ui.lifeSeg];
-  return header('Life', '') + seg('lifeSeg', [['gym', 'Gym'], ['piano', 'Piano'], ['shifts', 'Shifts'], ['tasks', 'Tasks']]) + sub();
+  return header('Life', '', `<div class="pal">${creature('whale', 'awake')}</div>`) + seg('lifeSeg', [['gym', 'Gym'], ['piano', 'Piano'], ['shifts', 'Shifts'], ['tasks', 'Tasks']]) + sub();
 }
 
 // shifts
@@ -757,10 +779,8 @@ function shiftEnded(s) { const t = today(); if (s.date !== t) return s.date < t;
 const upcomingShifts = () => S.shifts.filter(s => !shiftEnded(s)).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
 const shiftsInWeek = ws => S.shifts.filter(s => s.date >= ws && s.date <= addDays(ws, 6));
 function clashText(s) {
-  const ses = PLOTINUS.sessions.find(x => x.date === s.date);
   const overlap = (a1, a2, b1, b2) => a1 < b2 && b1 < a2;
   const end = toMin(s.end) <= toMin(s.start) ? toMin(s.end) + 1440 : toMin(s.end);
-  if (ses && overlap(toMin(s.start), end, 660, 780)) return 'Clashes with Plotinus';
   const other = S.shifts.find(o => o !== s && o.date === s.date && overlap(toMin(s.start), end, toMin(o.start), toMin(o.end) <= toMin(o.start) ? toMin(o.end) + 1440 : toMin(o.end)));
   return other ? 'Overlaps another shift' : '';
 }
@@ -978,218 +998,191 @@ function practiceForm(pid) {
     }, { ok: 'Log' });
 }
 
-// ---------- STUDY ----------
-const PLOTINUS = {
-  text: 'Ennead III.1, On Destiny',
-  trans: 'Armstrong translation (Loeb, Plotinus vol. III)',
-  where: '40 George Square, room 9.14',
-  time: 'Fridays 11:00–13:00',
-  sessions: [
-    ['2026-10-02', 'Chapter 1', 'Damian'], ['2026-10-09', 'Chapter 2'], ['2026-10-16', 'Chapter 3'], ['2026-10-23', 'Chapter 4'],
-    ['2026-10-30', 'Chapter 5'], ['2026-11-06', 'Chapter 6'], ['2026-11-13', 'Chapter 7'], ['2026-11-20', 'Chapter 8'],
-    ['2026-11-27', 'Chapters 9 and 10'], ['2026-12-04', 'Catch-up'],
-  ].map(([date, label, chair]) => ({ date, label, chair })),
-  background: [
-    ["O'Keefe, 'Ancient Theories of Freedom and Determinism' (Stanford Encyclopedia of Philosophy)", 'https://plato.stanford.edu/entries/freedom-ancient/'],
-    ['Bobzien, Determinism and Freedom in Stoic Philosophy'],
-    ['Coope, Freedom and Responsibility in Neoplatonist Thought'],
-    ['Frede, A Free Will: Origins of the Notion in Ancient Thought'],
-    ['Emilsson, Plotinus'],
-    ["O'Meara, Plotinus: An Introduction to the Enneads"],
-  ],
+// ---------- SEA CREATURES ----------
+// Hand-drawn inline SVGs. .eo = open eyes, .ec = closed eyes; CSS swaps them when a creature is awake.
+const eye = (x, y, r = 2.6) => `<g class="eo"><circle cx="${x}" cy="${y}" r="${r}" fill="#23424d"/><circle cx="${x + r * 0.35}" cy="${y - r * 0.4}" r="${r * 0.36}" fill="#fff"/></g><path class="ec" d="M${x - r} ${y}q${r} ${r * 1.1} ${r * 2} 0" fill="none" stroke="#23424d" stroke-width="1.5" stroke-linecap="round"/>`;
+const blush = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.9" fill="#f0909a" opacity=".5"/>`;
+const smile = (x, y) => `<path d="M${x - 2.5} ${y}q2.5 2.6 5 0" fill="none" stroke="#23424d" stroke-width="1.4" stroke-linecap="round"/>`;
+const CREATURES = {
+  whale: ['Whale', 'Moby', `<path class="m-tail" d="M16 37C8 37 3 31 2 22c5 0 9 2 11 6 1-6 4-9 9-10 1 8-1 15-6 19z" fill="#7da9d3"/>
+    <path d="M10 39c0-13 12-21 28-21 17 0 28 8 28 20 0 11-10 17-25 17H27C16 55 10 48 10 39z" fill="#92bbe0"/>
+    <path d="M21 53c5 2 12 2 20 2 15 0 25-6 25-17-7 7-16 9-25 9-8 0-15 1-20 6z" fill="#e3f0fa"/>
+    <path class="m-fin" d="M36 45c-1 7-6 11-12 11 0-6 4-11 12-11z" fill="#7da9d3"/>
+    <g class="m-spout" fill="none" stroke="#b9dcf2" stroke-width="2.4" stroke-linecap="round"><path d="M44 16c0-6-3-9-8-9"/><path d="M44 16c0-6 3-9 8-9"/></g>
+    ${eye(54, 35)}${blush(49, 41)}${smile(59, 40)}`],
+  crab: ['Crab', 'Clawdia', `<g fill="none" stroke="#e2806f" stroke-width="3.4" stroke-linecap="round"><path d="M20 48l-8 7M24 52l-5 7M52 48l8 7M48 52l5 7"/><path d="M29 32v-9M43 32v-9"/></g>
+    <g class="m-clawl"><path d="M20 40C12 38 8 33 9 27" fill="none" stroke="#e2806f" stroke-width="4" stroke-linecap="round"/><path d="M9 29C2 25 3 14 11 12c-1 4 0 6 2 8 1-3 3-5 6-5 2 7-3 14-10 14z" fill="#f0988a"/></g>
+    <g class="m-clawr"><path d="M52 40c8-2 12-7 11-13" fill="none" stroke="#e2806f" stroke-width="4" stroke-linecap="round"/><path d="M63 29c7-4 6-15-2-17 1 4 0 6-2 8-1-3-3-5-6-5-2 7 3 14 10 14z" fill="#f0988a"/></g>
+    <ellipse cx="36" cy="43" rx="19" ry="13" fill="#f0988a"/><circle cx="29" cy="22" r="5" fill="#fff"/><circle cx="43" cy="22" r="5" fill="#fff"/>
+    ${eye(29, 22)}${eye(43, 22)}${blush(25, 43)}${blush(47, 43)}${smile(36, 43)}`],
+  jelly: ['Jellyfish', 'Luna', `<g class="m-tent" fill="none" stroke="#cbb3e6" stroke-width="3" stroke-linecap="round"><path d="M22 35c-4 7 3 11-1 20"/><path d="M29 36c-3 8 3 12 0 23"/><path d="M36 36c-3 8 3 12 0 25"/><path d="M43 36c-3 8 3 12 0 23"/><path d="M50 35c-4 7 3 11-1 20"/></g>
+    <path class="m-bell" d="M14 34C14 18 24 8 36 8s22 10 22 26c0 4-4 5-7 2-2-2-5-2-7 0-3 3-6 3-8 0-2 3-5 3-8 0-2-2-5-2-7 0-3 3-7 2-7-2z" fill="#dccbf2"/><ellipse cx="27" cy="16" rx="5" ry="3" fill="#fff" opacity=".6" transform="rotate(-32 27 16)"/>
+    ${eye(29, 26)}${eye(43, 26)}${blush(24, 31)}${blush(48, 31)}${smile(36, 29)}`],
+  turtle: ['Turtle', 'Zeno', `<path class="m-back" d="M20 44c-7 1-12 6-13 12 7 1 14-2 17-9z" fill="#a9d3a2"/>
+    <path d="M10 43l-6 2 6 3z" fill="#a9d3a2"/><circle cx="58" cy="36" r="9.5" fill="#b9dfb0"/><path d="M46 38h10v9H46z" fill="#b9dfb0"/>
+    <path d="M10 45c0-17 9-28 21-28s22 11 22 28z" fill="#78b89c"/><path d="M31 21l8 7-3 9H26l-3-9zM17 32l6 0M39 30l8 2M26 37l-4 8M36 37l4 8" fill="none" stroke="#5f9f86" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="8" y="43" width="46" height="6" rx="3" fill="#d9e8bd"/><path class="m-flip" d="M42 47c2 8 0 14-7 16-5-6-3-13 0-16z" fill="#a9d3a2"/>
+    ${eye(61, 34)}${blush(57, 40)}${smile(64, 39)}`],
+  octopus: ['Octopus', 'Inky', `<g fill="none" stroke="#e99bb0" stroke-width="7" stroke-linecap="round"><path class="m-arm1" d="M22 40c-2 8-6 11-13 10"/><path class="m-arm2" d="M28 43c0 8-3 13-9 15"/><path d="M36 44v14"/><path class="m-arm3" d="M44 43c0 8 3 13 9 15"/><path class="m-arm4" d="M50 40c2 8 6 11 13 10"/></g>
+    <path d="M17 29C17 15 25 7 36 7s19 8 19 22c0 9-5 17-19 17S17 38 17 29z" fill="#f3b2c3"/><circle cx="27" cy="14" r="2" fill="#fbd9e2"/><circle cx="33" cy="11" r="1.5" fill="#fbd9e2"/>
+    ${eye(29, 28, 3)}${eye(43, 28, 3)}${blush(23, 34)}${blush(49, 34)}${smile(36, 33)}`],
+  fish: ['Fish', 'Pip', `<path class="m-tail" d="M20 34L6 22c-2 8-2 16 0 24z" fill="#f2b45f"/><path d="M34 20c4-7 11-9 16-8 0 5-2 9-5 11z" fill="#f2b45f"/>
+    <ellipse cx="40" cy="34" rx="23" ry="15" fill="#f8cd86"/><path d="M35 20c-4 9-4 19 0 28M45 20c-3 8-3 19 0 28" fill="none" stroke="#fff" stroke-width="4" opacity=".75"/>
+    <path class="m-fin" d="M38 37c-6 1-9 5-9 9 6 1 10-3 9-9z" fill="#f2b45f"/>${eye(54, 31)}${blush(51, 38)}${smile(59, 36)}`],
 };
-function nextSession() {
-  const t = today(), h = new Date().getHours();
-  return PLOTINUS.sessions.find(s => s.date > t || (s.date === t && h < 13));
+const creature = (id, cls = '') => `<svg class="cr cr-${id} ${cls}" viewBox="0 0 72 66" aria-hidden="true">${(CREATURES[id] || CREATURES.fish)[2]}</svg>`;
+const petName = h => h.pet || CREATURES[h.cr][1];
+
+// ---------- HABITS ----------
+// goal = days a week. Gym also counts days with a gym session logged in Life › Gym.
+const HABITS0 = () => [
+  { id: 'jobs', name: 'Job hunting', goal: 5, cr: 'whale' },
+  { id: 'gym', name: 'Gym', goal: 3, cr: 'crab', auto: 'gym' },
+  { id: 'journal', name: 'Journal', goal: 5, cr: 'jelly' },
+  { id: 'read', name: 'Read', goal: 5, cr: 'turtle' },
+  { id: 'write', name: 'Write', goal: 5, cr: 'octopus' },
+];
+const MAX_HABITS = 8;
+function habitDone(h, d) {
+  const l = S.habitLog[d];
+  if (l && h.id in l) return l[h.id];
+  return h.auto === 'gym' && G().sessions.some(s => s.date === d);
 }
-function viewStudy() {
-  const sub = { plotinus: viewPlotinus, course: viewCourse, ideas: viewIdeas }[ui.studySeg] || viewPlotinus;
-  return header('Study', '') + seg('studySeg', [['plotinus', 'Plotinus'], ['course', 'Reading'], ['ideas', `Essay ideas${S.ideas.length ? ` (${S.ideas.length})` : ''}`]]) + sub();
+const weekDays = ws => [0, 1, 2, 3, 4, 5, 6].map(i => addDays(ws, i));
+const habitCount = (h, ws) => weekDays(ws).filter(d => habitDone(h, d)).length;
+function habitStreak(h) { // weeks in a row on goal; this week counts once it's met, and never breaks the run
+  const ws = weekStart(today());
+  let n = habitCount(h, ws) >= h.goal ? 1 : 0;
+  for (let w = addDays(ws, -7), i = 0; i < 520 && habitCount(h, w) >= h.goal; w = addDays(w, -7), i++) n++;
+  return n;
 }
-function viewPlotinus() {
-  const nx = nextSession();
-  const chapters = PLOTINUS.sessions.filter(s => s.label !== 'Catch-up');
-  const nRead = chapters.filter(s => S.study.read[s.date]).length;
-  const nBg = PLOTINUS.background.filter((_, i) => S.study.bg[i]).length;
+const listOf = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0];
+function habitsTodayCard() {
+  const t = today(), n = S.habits.filter(h => habitDone(h, t)).length;
+  if (!S.habits.length) return '';
+  return `<section class="card"><h2>Today's habits <button class="link" data-a="openHabits">This week ›</button></h2>
+    <div class="hab-row">${S.habits.map(h => { const on = habitDone(h, t); return `<button class="hab ${on ? 'on' : ''}" data-a="habit" data-h="${h.id}" data-d="${t}" aria-pressed="${on}"><span class="hab-c">${creature(h.cr, on ? 'awake' : '')}${on ? `<i>${ICON_CHECK}</i>` : ''}</span>${esc(h.name)}</button>`; }).join('')}</div>
+    <div class="small muted" style="text-align:center;margin-top:10px">${n === S.habits.length ? 'Everyone is up and swimming. Lovely day.' : n ? `${listOf(S.habits.filter(h => habitDone(h, t)).map(h => esc(petName(h))))} ${n > 1 ? 'are' : 'is'} up and swimming` : 'Tap one when you\'ve done it to wake them up'}</div></section>`;
+}
+function viewHabits() {
+  return header('Habits', '') + seg('habitSeg', [['habits', 'Habits'], ['colours', 'Colours']]) + (ui.habitSeg === 'colours' ? viewColours() : viewHabitWeek());
+}
+function viewHabitWeek() {
+  const t = today(), cur = weekStart(t), ws = ui.habitWs || cur, days = weekDays(ws);
+  const f = (d, o) => parse(d).toLocaleDateString(undefined, o);
+  const weeks = [...Array(12)].map((_, i) => addDays(cur, -7 * (11 - i)));
   return `
+  <div class="row between navrow"><button class="link" data-a="habitWeek" data-v="-7">‹ Earlier</button><strong>${ws === cur ? 'This week' : `${f(ws, { day: 'numeric', month: 'short' })} – ${f(days[6], { day: 'numeric', month: 'short' })}`}</strong><button class="link" data-a="habitWeek" data-v="7" ${ws >= cur ? 'style="visibility:hidden"' : ''}>Later ›</button></div>
   <section class="card">
-    <h2>Reading group</h2>
-    <div class="t" style="font-size:18px;font-weight:700">${PLOTINUS.text}</div>
-    <div class="small muted">${PLOTINUS.trans}<br>${PLOTINUS.time} · ${PLOTINUS.where}</div>
-    ${nx ? `<div class="thesis" style="margin:12px 0 0"><b>${fmtDate(nx.date) === 'Today' ? 'Today' : 'This ' + (diffDays(nx.date, today()) < 7 ? parse(nx.date).toLocaleDateString(undefined, { weekday: 'long' }) : fmtDate(nx.date))}:</b> prepare <b>${nx.label.toLowerCase()}</b>${S.study.read[nx.date] ? ' ✓ read' : ''}${S.study.chair[nx.date] ? '<br>You\'re chairing: structure the text, read the passage and kick off discussion.' : ''}</div>` : '<p class="muted">The semester\'s sessions are finished.</p>'}
-    <div class="bar" style="margin-top:12px"><i style="width:${nRead / chapters.length * 100}%"></i></div>
-    <div class="small muted" style="margin-top:4px">${nRead} of ${chapters.length} sessions read</div>
+    ${S.habits.length ? S.habits.map(h => { const c = habitCount(h, ws), sk = habitStreak(h); return `<div class="hw">
+      <div class="row">${creature(h.cr, 'mini' + (c ? ' awake' : ''))}<div class="grow"><div class="t">${esc(h.name)}</div><div class="small muted">${esc(petName(h))}${sk > 1 && ws === cur ? ` · ${sk} weeks in a row on goal` : ''}</div></div>
+        <span class="pill ${c >= h.goal ? 'good' : ''}">${c >= h.goal ? '✓ ' : ''}${c} of ${h.goal} days</span></div>
+      <div class="hw-days">${days.map(d => { const on = habitDone(h, d); return `<button data-a="habit" data-h="${h.id}" data-d="${d}" class="${on ? 'on' : ''} ${d === t ? 'now' : ''}" ${d > t ? 'disabled' : ''} aria-pressed="${on}" aria-label="${esc(h.name)}, ${f(d, { weekday: 'long', day: 'numeric', month: 'long' })}"><span>${f(d, { weekday: 'narrow' })}</span><i>${on ? ICON_CHECK : f(d, { day: 'numeric' })}</i></button>`; }).join('')}</div></div>`; }).join('')
+      : '<div class="empty">No habits yet. Add one below.</div>'}
   </section>
-  <section class="card"><h2>Schedule</h2><ul class="list">
-    ${PLOTINUS.sessions.map(s => { const past = s.date < today(); const isNext = nx && s.date === nx.date; const read = S.study.read[s.date]; return `
-      <li style="${past && !isNext ? 'opacity:.6' : ''}">${s.label === 'Catch-up' ? '<div style="width:26px"></div>' : `<button class="check ${read ? 'on' : ''}" data-a="readCh" data-d="${s.date}">${read ? ICON_CHECK : ''}</button>`}
-      <div class="grow"><div class="t">${s.label}${isNext ? ' <span class="pill warn">next</span>' : ''}</div><div class="s">${parse(s.date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}${s.chair ? ' · chair: ' + s.chair : ''}</div></div>
-      ${s.label === 'Catch-up' || past ? (S.study.chair[s.date] ? '<span class="pill good">chaired</span>' : '') : `<button class="pill ${S.study.chair[s.date] ? 'good' : ''}" data-a="chair" data-d="${s.date}">${S.study.chair[s.date] ? 'Chairing ✓' : 'Chair?'}</button>`}</li>`; }).join('')}
-  </ul>${PLOTINUS.sessions.some(s => s.date >= today()) ? calBtn('calPlotinus', newOrAll(PLOTINUS.sessions.filter(s => s.date >= today()).map(sessionEvent)).fresh ? 'Add the remaining sessions to Calendar' : 'Add the remaining sessions to Calendar again') : ''}</section>
-  <section class="card"><h2>Background reading <span class="small muted" style="text-transform:none;letter-spacing:0">${nBg}/${PLOTINUS.background.length}</span></h2><ul class="list">
-    ${PLOTINUS.background.map(([t, url], i) => `<li><button class="check ${S.study.bg[i] ? 'on' : ''}" data-a="bgRead" data-i="${i}">${S.study.bg[i] ? ICON_CHECK : ''}</button>
-      <div class="grow small">${esc(t)}${url ? ` <a href="${url}" target="_blank" rel="noopener" style="color:var(--accent)">open ↗</a>` : ''}</div></li>`).join('')}
-  </ul><p class="small muted" style="margin:8px 0 0">Optional. Emilsson or O'Meara for Plotinus in general; the rest on fate and freedom.</p></section>`;
+  ${S.habits.length ? `<section class="card"><h2>Last 12 weeks</h2>
+    ${S.habits.map(h => `<div class="tw"><div class="row between"><span class="small">${esc(h.name)}</span><span class="small muted">${weeks.filter(w => habitCount(h, w) >= h.goal).length} weeks on goal</span></div>
+      <div class="tw-c">${weeks.map(w => { const c = habitCount(h, w), p = Math.min(1, c / h.goal); return `<button data-a="habitWeek" data-w="${w}" style="--p:${Math.round(p * 100)}%" class="${p === 1 ? 'full' : ''}" aria-label="${esc(h.name)}, week of ${f(w, { day: 'numeric', month: 'long' })}: ${c} days">${c || ''}</button>`; }).join('')}</div></div>`).join('')}
+    <div class="row between small muted" style="margin-top:6px"><span>${f(weeks[0], { day: 'numeric', month: 'short' })}</span><span>This week</span></div>
+    <p class="small muted" style="margin:8px 0 0">Each box is a week, and the number is the days you did it. Tap one to open that week.</p></section>` : ''}
+  <button class="btn sec block" data-a="editHabits">Edit habits</button>
+  ${S.habits.some(h => h.auto === 'gym') ? '<p class="small muted">Gym ticks itself on days you log a session in Life › Gym. You can still tick or untick any day here.</p>' : ''}`;
 }
-// course (imported from Obsidian by Sync Obsidian)
-const C = () => S.course;
-const KIND = { primary: ['Primary', 'good'], secondary: ['Secondary', ''], optional: ['Optional', ''], latin: ['Latin', 'warn'], greek: ['Greek', 'warn'], other: ['', ''] };
-const itemKey = (w, it) => `${w.n}:${it.text.slice(0, 80)}`;
-const itemDone = (w, it) => it.done || !!S.cstate.done[itemKey(w, it)];
-const coreItems = w => w.items.filter(i => i.kind !== 'optional');
-const weekDone = w => coreItems(w).every(i => itemDone(w, i));
-const cWeekStart = n => addDays(C().start, 7 * (n - 1 + (S.cstate.offset || 0)));
-const calWeek = () => Math.floor(diffDays(today(), C().start) / 7) - (S.cstate.offset || 0) + 1;
-function focusWeek() {
-  const ws = C().weeks, cw = calWeek();
-  if (cw < 1) return ws[0];
-  const firstOpen = ws.find(w => !weekDone(w));
-  if (!firstOpen) return null;
-  return firstOpen.n <= cw ? firstOpen : ws.find(w => w.n === Math.min(cw, ws.length));
-}
-const asgDue = a => addDays(cWeekStart(a.week), 6);
-const asgStatus = a => S.cstate.asg[a.n] || (a.draft && a.draft.words > 30 ? 'drafting' : 'todo');
-const ASG_STATUS = [['todo', 'Not started'], ['drafting', 'Drafting'], ['sent', 'Sent to Claude'], ['assessed', 'Assessed']];
-const targetWords = a => { const m = (a.length || '').replace(/,/g, '').match(/\d+/); return m ? Number(m[0]) : 0; };
-const obsLink = note => C() && note ? `obsidian://open?vault=${encodeURIComponent(C().vault)}&file=${encodeURIComponent(note.replace(/\.md$/, ''))}` : '';
-const weekRange = n => `${parse(cWeekStart(n)).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })} – ${parse(addDays(cWeekStart(n), 6)).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`;
-
-function courseTodayRow() {
-  if (!C()) return `<div class="wk tap" data-a="goto" data-v="study" data-s="course"><div class="ic">🕯️</div><div class="grow"><div class="t">Reading programme</div><div class="s muted">Import it from Obsidian to see this week's reading</div></div></div>`;
-  const w = focusWeek();
-  if (!w) return `<div class="wk tap" data-a="goto" data-v="study" data-s="course"><div class="ic">🕯️</div><div class="grow"><div class="t">${esc(C().title)}: all 10 weeks done</div><div class="s muted">Capstone essay time</div></div></div>`;
-  const core = coreItems(w), done = core.filter(i => itemDone(w, i)).length;
-  const a = C().assignments.find(x => x.week === w.n && asgStatus(x) !== 'assessed' && asgStatus(x) !== 'sent');
-  const behind = calWeek() > w.n;
-  return `<div class="wk tap" data-a="goto" data-v="study" data-s="course"><div class="ic">🕯️</div><div class="grow"><div class="t">Week ${w.n}: ${esc(w.title)}</div>
-    <div class="s muted">${done}/${core.length} done${a ? ` · A${a.n} due ${fmtDate(asgDue(a))} (${esc(a.length)})` : ''} ${behind ? '<span class="pill warn">carry-over</span>' : ''}</div></div></div>`;
+// Keep a chosen name; a default name follows the animal if they swap it.
+const petFrom = (v, h, cr) => { v = v.trim(); return !v || (cr !== h.cr && v === CREATURES[h.cr][1]) || v === CREATURES[cr][1] ? '' : v; };
+function habitsForm() {
+  const row = (h, i) => `<div class="card" style="padding:12px;margin:0 0 10px"><div class="f2" style="grid-template-columns:1fr 110px">
+      <label class="f"><span>${h ? 'Habit' : 'New habit'}</span><input name="n${i}" value="${h ? esc(h.name) : ''}" placeholder="${h ? '' : 'e.g. Stretch'}" maxlength="24"></label>
+      <label class="f"><span>Days a week</span><select name="g${i}">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option ${n === (h ? h.goal : 3) ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+      <div class="cr-pick">${Object.entries(CREATURES).map(([id, c]) => `<label><input type="radio" name="c${i}" value="${id}" ${id === (h ? h.cr : 'fish') ? 'checked' : ''} aria-label="${c[0]}"><span>${creature(id, 'awake')}</span></label>`).join('')}</div>
+      <label class="f" style="margin:10px 0 0"><span>Animal's name</span><input name="p${i}" value="${h ? esc(petName(h)) : ''}" placeholder="Leave blank and I'll pick one" maxlength="14"></label></div>`;
+  const hs = S.habits;
+  openSheet('Edit habits', `${hs.map(row).join('')}${hs.length < MAX_HABITS ? row(null, hs.length) : ''}
+    <p class="small muted">Clear a name to remove that habit.</p>`, f => {
+    const gone = hs.filter((h, i) => !f['n' + i].trim());
+    if (gone.length && !confirm(`Remove ${gone.map(h => h.name).join(', ')}? Its past ticks will no longer show.`)) return false;
+    const next = hs.map((h, i) => ({ ...h, name: f['n' + i].trim(), goal: Number(f['g' + i]), cr: f['c' + i], pet: petFrom(f['p' + i], h, f['c' + i]) })).filter(h => h.name);
+    const nn = (f['n' + hs.length] || '').trim();
+    if (nn) next.push({ id: uid(), name: nn, goal: Number(f['g' + hs.length]), cr: f['c' + hs.length], pet: f['p' + hs.length].trim() });
+    S.habits = next;
+  });
 }
 
-function checklist(w) {
-  return `<ul class="list">${w.items.map((it, i) => { const d = itemDone(w, it); const k = KIND[it.kind] || KIND.other; return `
-    <li class="${d ? 'done' : ''}"><button class="check ${d ? 'on' : ''}" data-a="citem" data-w="${w.n}" data-i="${i}" ${it.done ? 'disabled title="Ticked in Obsidian"' : ''}>${d ? ICON_CHECK : ''}</button>
-    <div class="grow"><div class="t small" style="font-size:15px;font-weight:400">${esc(it.text)}</div>${k[0] ? `<span class="pill ${k[1]}" style="margin-top:4px">${k[0]}</span>` : ''}</div></li>`; }).join('')}</ul>`;
+// ---------- DAY COLOURS ----------
+// Eight moods, one colour each. The mood is what's stored; the colour is looked up.
+const MOODS = [['happy', 'Happy', '#f6d97a'], ['calm', 'Calm', '#85d3c4'], ['energised', 'Energised', '#f7b27a'], ['grateful', 'Grateful', '#f2b1cf'],
+  ['tired', 'Tired', '#aab6bd'], ['sad', 'Sad', '#7d9fdc'], ['anxious', 'Anxious', '#b7a2e2'], ['frustrated', 'Frustrated', '#e98a80']];
+const moodOf = d => S.moods[d] && MOODS.find(m => m[0] === S.moods[d].m);
+const swStyle = d => { const m = moodOf(d); return m ? `background:${m[2]};color:#23424d` : ''; };
+function colourTodayCard() {
+  const t = today(), m = moodOf(t);
+  if (m) return `<section class="card tap" data-a="moodDay" data-d="${t}"><div class="row"><span class="sw-big" style="background:${m[2]}"></span><div class="grow"><div class="t">Today feels ${m[1].toLowerCase()}</div><div class="small muted ellipsis">${S.moods[t].note ? esc(S.moods[t].note) : 'Tap to edit'}</div></div><button class="link" data-a="openColours">History ›</button></div></section>`;
+  return `<section class="card"><h2>What colour is today? <button class="link" data-a="openColours">History ›</button></h2>
+    <div class="sws">${MOODS.map(([id, n, c]) => `<button data-a="moodPick" data-m="${id}"><span style="background:${c}"></span>${n}</button>`).join('')}</div></section>`;
 }
-function asgLi(a) {
-  const st = asgStatus(a), tw = targetWords(a), dn = diffDays(asgDue(a), today());
-  return `<li class="tap" data-a="openAsg" data-n="${a.n}"><div class="key">A${a.n}</div><div class="grow"><div class="t clamp2">${esc(a.title)}</div>
-    <div class="s">Week ${a.week} · due ${fmtDate(asgDue(a))} · ${esc(a.length)}${a.draft ? ` · draft ${a.draft.words}${tw ? '/' + tw : ''} words` : ''}</div></div>
-    <span class="pill ${st === 'assessed' ? 'good' : st === 'sent' ? 'good' : dn < 0 ? 'bad' : dn <= 3 ? 'warn' : ''}">${ASG_STATUS.find(s => s[0] === st)[1]}</span></li>`;
+function moodForm(d) {
+  const m = S.moods[d];
+  openSheet(d === today() ? "Today's colour" : parse(d).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }), `
+    <div class="sws pick">${MOODS.map(([id, n, c]) => `<label><input type="radio" name="m" value="${id}" ${m && m.m === id ? 'checked' : ''}><span style="background:${c}"></span>${n}</label>`).join('')}</div>
+    <label class="f" style="margin-top:16px"><span>A few words (optional)</span><input name="note" value="${m ? esc(m.note || '') : ''}" placeholder="e.g. slow morning, good swim" maxlength="120"></label>`,
+    f => {
+      if (!f.m) { toast('Pick a colour first'); return false; }
+      S.moods[d] = { m: f.m, note: f.note.trim() };
+    }, { del: m ? () => { delete S.moods[d]; } : null });
 }
-function viewCourse() {
-  const importBtn = `<label class="btn sec block" style="text-align:center;display:grid;place-items:center;margin-top:8px">Import from Files<input type="file" data-a="importIdeas" hidden></label>`;
-  if (!C()) return `<section class="card"><h2>Reading programme</h2><div class="empty" style="text-align:left">
-    Your programme lives in Obsidian (Ancient › Before Plotinus). To bring it in:<br><br>
-    1. On your Mac, double-click <b>Sync Obsidian</b> in Desktop › programs.<br><br>
-    2. Tap <b>Import from Files</b> and choose <b>life-admin-sync.json</b> in iCloud Drive › Life Admin.<br><br>
-    That brings in the weekly readings, Latin, assignments and books. Re-sync whenever you change the course or write in Submissions.</div>${importBtn}</section>`;
-  const c = C(), w = focusWeek(), cw = calWeek();
-  const allCore = c.weeks.flatMap(x => coreItems(x).map(i => [x, i]));
-  const pct = allCore.filter(([x, i]) => itemDone(x, i)).length / Math.max(allCore.length, 1) * 100;
-  const behind = w && cw > w.n;
-  const soon = w ? c.books.filter(b => b.weeks.some(n => n >= w.n && n <= w.n + 2) && !b.have && !S.cstate.have[b.text]) : [];
-  const weekAsg = w ? c.assignments.filter(a => a.week === w.n) : [];
-  const capStart = addDays(cWeekStart(c.weeks.length), 7);
-  return `
-  <section class="card">
-    <h2>${esc(c.title)}</h2>
-    ${c.question ? `<p style="margin:0 0 8px;font-style:italic">${esc(c.question.charAt(0).toUpperCase() + c.question.slice(1))}</p>` : ''}
-    <div class="small muted">${cw < 1 ? `Starts ${fmtDate(c.start)}` : cw > c.weeks.length ? 'Taught weeks finished' : `Calendar week ${cw} of ${c.weeks.length}`} · about ${c.hours || 6} hrs a week</div>
-    <div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div>
-  </section>
-  ${behind ? `<section class="card" style="border-color:var(--warn)"><div class="t">Week ${w.n} isn't finished yet</div>
-    <p class="small muted" style="margin:4px 0 10px">Rather than doubling up, push the rest of the course (and its due dates) back a week. You can also just finish it alongside week ${cw}.</p>
-    <button class="btn sm block" data-a="shiftPlan" data-v="1">Push the plan back a week</button></section>` : ''}
-  ${w ? `<section class="card">
-    <h2>Week ${w.n} · ${weekRange(w.n)} ${w.note ? `<a class="link" href="${obsLink(w.note)}">Obsidian ↗</a>` : ''}</h2>
-    <div class="t" style="font-size:18px;font-weight:700;margin-bottom:6px">${esc(w.title)}</div>
-    ${w.intro ? `<p class="small" style="margin:0 0 8px;line-height:1.5">${esc(w.intro)}</p>` : ''}
-    ${checklist(w)}
-    ${w.questions.length ? `<details style="margin-top:8px"><summary class="link" style="cursor:pointer">Guiding questions</summary><ol class="small" style="padding-left:20px;line-height:1.5">${w.questions.map(q => `<li style="margin:6px 0">${esc(q)}</li>`).join('')}</ol></details>` : ''}
-    ${weekAsg.length ? `<div class="group-h">Due this week</div><ul class="list">${weekAsg.map(asgLi).join('')}</ul>` : ''}
-    <p class="small muted" style="margin:8px 0 0">Plus about 30 minutes for the reading notebook at the bottom of the week's note.</p>
-  </section>` : `<section class="card"><h2>Capstone essay</h2><p style="margin:0">${esc(c.capstone.length)} over ${esc(c.capstone.when || 'the following weeks')}, from ${fmtDate(capStart)}.</p>
-    ${c.capstone.topics.map((t, i) => `<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">${i + 1}. ${esc(t.title)}</summary><p class="small" style="line-height:1.5">${esc(t.text)}</p></details>`).join('')}</section>`}
-  ${soon.length ? `<section class="card"><h2>Books to get soon</h2><ul class="list">${soon.map(b => `<li><div class="grow"><div class="t small" style="font-size:15px">${esc(b.text)}</div><div class="s">Week ${b.weeks.join(', ')} · ${esc(b.edition)}</div></div>
-    <button class="pill" data-a="haveBook" data-t="${esc(b.text)}">Got it</button></li>`).join('')}</ul></section>` : ''}
-  <section class="card"><h2>Assignments</h2><ul class="list">${c.assignments.map(asgLi).join('')}</ul>
-    ${calBtn('calAsgs', newOrAll(openAsgEvents()).fresh ? 'Add due dates to Calendar' : 'Add due dates to Calendar again')}
-    <p class="small muted" style="margin:8px 0 0">Draft in Obsidian under Submissions (e.g. "A1 - …"). Word counts update each time you sync. If you push the plan back, add the due dates again: the moved ones are added as new events.</p></section>
-  <section class="card"><h2>All weeks</h2>
-    ${c.weeks.map(x => { const core = coreItems(x), dn = core.filter(i => itemDone(x, i)).length; return `<details style="border-top:1px solid var(--line);padding:10px 0">
-      <summary style="cursor:pointer;display:flex;gap:10px;align-items:center"><span class="key" style="${weekDone(x) ? '' : 'background:var(--soft);color:var(--muted)'}">${x.n}</span><span class="grow"><span class="t">${esc(x.title)}</span><br><span class="s muted small">${weekRange(x.n)} · ${dn}/${core.length}</span></span></summary>
-      ${checklist(x)}</details>`; }).join('')}
-  </section>
-  ${S.ideas.some(studyLink) ? `<section class="card"><h2>Your essay ideas that connect</h2><ul class="list">${S.ideas.filter(studyLink).map(ideaLi).join('')}</ul></section>` : ''}
-  <p class="small muted">Synced from Obsidian ${S.study.syncAt ? fmtDate(S.study.syncAt.slice(0, 10)).toLowerCase() : ''}. Ticks you make here stay in the app; ticks made in Obsidian show up after a sync.
-  ${S.cstate.offset ? ` Plan pushed back ${S.cstate.offset} week${S.cstate.offset > 1 ? 's' : ''}. <button class="link small" data-a="shiftPlan" data-v="-1">Undo one</button>` : ''}</p>
-  ${importBtn}`;
+function monthGrid(y, m, mini) { // m is 0-based; Monday first
+  const first = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate(), t = today();
+  return `<div class="mg ${mini ? 'mini' : ''}">${mini ? '' : weekDays('2024-01-01').map(d => `<b>${parse(d).toLocaleDateString(undefined, { weekday: 'narrow' })}</b>`).join('')}${'<u></u>'.repeat((first.getDay() + 6) % 7)}${[...Array(n)].map((_, i) => {
+    const d = iso(new Date(y, m, i + 1)), st = swStyle(d);
+    return mini ? `<i style="${st}"></i>` : `<button data-a="moodDay" data-d="${d}" ${d > t ? 'disabled' : ''} class="${d === t ? 'now' : ''}" style="${st}" aria-label="${parse(d).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}${moodOf(d) ? ', ' + moodOf(d)[1] : ''}">${i + 1}</button>`;
+  }).join('')}</div>`;
 }
-function asgForm(a) {
-  const tw = targetWords(a), st = asgStatus(a);
-  const c = C();
-  openSheet(`A${a.n}: ${esc(a.title)}`, `
-    <div class="small muted" style="margin:-8px 0 10px">Due ${fmtDate(asgDue(a))} (end of week ${a.week}) · ${esc(a.length)}</div>
-    <div class="thesis">${esc(a.prompt)}</div>
-    ${a.draft ? `<p class="small" style="margin:0 0 12px">Draft: <b>${a.draft.words}${tw ? ` / ${tw}` : ''} words</b> in "${esc(a.draft.file)}" (edited ${fmtDate(a.draft.modified).toLowerCase()})</p>
-      ${tw ? `<div class="bar" style="margin:-4px 0 12px"><i style="width:${Math.min(100, a.draft.words / tw * 100)}%"></i></div>` : ''}` : '<p class="small muted" style="margin:0 0 12px">No draft found yet in Submissions.</p>'}
-    <label class="f"><span>Status</span></label>
-    <div class="radios" style="margin-top:-8px">${ASG_STATUS.map(([v, l]) => `<label><input type="radio" name="status" value="${v}" ${st === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
-    ${c.criteria.length ? `<details style="margin:0 0 12px"><summary class="link" style="cursor:pointer">How it's assessed</summary><ul class="small" style="padding-left:18px;line-height:1.5">${c.criteria.map(k => `<li><b>${esc(k.name)}:</b> ${esc(k.text)}</li>`).join('')}</ul></details>` : ''}
-    ${calBtn('calAsg', S.cal[asgEvent(a).key] ? 'Add due date to Calendar again' : 'Add due date to Calendar', `data-n="${a.n}"`)}
-    ${a.draft ? `<a class="btn sec" href="${obsLink(a.draft.note)}" style="margin-bottom:8px">Open draft in Obsidian ↗</a>` : c.assignmentsNote ? `<a class="btn sec" href="${obsLink(c.assignmentsNote)}" style="margin-bottom:8px">Open Assignments in Obsidian ↗</a>` : ''}`,
-    f => { S.cstate.asg[a.n] = f.status; });
+function colourSummary(from, to) {
+  const ds = Object.keys(S.moods).filter(d => d >= from && d <= to);
+  const top = MOODS.map(m => [m, ds.filter(d => S.moods[d].m === m[0]).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  if (!top.length) return '<p class="small muted" style="margin:12px 0 0;text-align:center">No colours here yet.</p>';
+  return `<div class="mix">${top.map(([m, k]) => `<i style="background:${m[2]};flex:${k}"></i>`).join('')}</div>
+    <div class="legend small">${top.map(([m, k]) => `<span><i style="background:${m[2]}"></i>${m[1]} <b class="muted">${k}</b></span>`).join('')}</div>`;
 }
-
-// essay ideas (imported from Obsidian on the Mac)
-const IDEA_STATUS = [['seed', 'Seed'], ['developing', 'Developing'], ['drafting', 'Drafting'], ['written', 'Written'], ['shelved', 'Shelved']];
-const studyLink = i => /plotinus|neoplaton|proclus|emanation|kabbal|zohar|avicenna|ghazali|mystic|esoteric|hermetic|dionysius|eckhart|occasionalism/i.test(i.title + ' ' + (i.thesis || ''));
-function ideaLi(i) {
-  const st = IDEA_STATUS.find(s => s[0] === i.status);
-  return `<li class="tap" data-a="openIdea" data-id="${esc(i.key)}"><div class="key">${esc(i.label || '•')}</div>
-    <div class="grow"><div class="t clamp2">${esc(i.title)}</div><div class="s ellipsis">${esc(i.cluster || i.source || '')}</div></div>
-    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">${st && i.status !== 'seed' ? `<span class="pill ${i.status === 'drafting' ? 'warn' : i.status === 'written' ? 'good' : ''}">${st[1]}</span>` : ''}${studyLink(i) ? '<span class="pill good">study</span>' : ''}</div></li>`;
-}
-function viewIdeas() {
-  const order = ['drafting', 'developing', 'seed', 'written', 'shelved'];
-  const head = `<div class="row" style="margin:4px 0 8px"><label class="btn sec grow" style="text-align:center;display:grid;place-items:center">Import from Files<input type="file" data-a="importIdeas" hidden></label></div>`;
-  if (!S.ideas.length) return head + `<section class="card"><div class="empty" style="text-align:left">
-    <b>How to bring in your essay ideas</b><br><br>
-    1. On your Mac, double-click <b>Sync Obsidian</b> in Desktop › programs. It reads your vaults and saves <b>life-admin-sync.json</b> to iCloud Drive › Life Admin.<br><br>
-    2. Tap <b>Import from Files</b> above and choose that file.<br><br>
-    Re-run it any time. Your statuses and notes here are kept. To add a new idea later, tag any Obsidian note <b>#essay-idea</b>.</div></section>`;
-  const groups = order.map(st => [st, S.ideas.filter(i => i.status === st)]).filter(g => g[1].length);
-  return head + `<p class="small muted" style="margin:0 0 4px">${S.ideas.length} ideas${S.study.ideasAt ? ` · synced ${fmtDate(S.study.ideasAt.slice(0, 10)).toLowerCase()}` : ''}. Tap one to set its status or add notes.</p>
-  <section class="card">${groups.map(([st, arr]) => `<div class="group-h">${IDEA_STATUS.find(s => s[0] === st)[1]}</div><ul class="list">${arr.map(ideaLi).join('')}</ul>`).join('')}</section>`;
-}
-function ideaForm(i) {
-  const link = S.study.vault && i.note ? `obsidian://open?vault=${encodeURIComponent(S.study.vault)}&file=${encodeURIComponent(i.note.replace(/\.md$/, ''))}` : '';
-  openSheet(esc(i.title), `
-    <div class="small muted" style="margin:-8px 0 10px">${esc(i.cluster || '')}${i.vaultStatus ? ' · ' + esc(i.vaultStatus) : ''}</div>
-    ${i.thesis ? `<div class="thesis">${esc(i.thesis)}</div>` : ''}
-    ${studyLink(i) ? '<p class="small" style="color:var(--good);margin:0 0 12px">Connects to your Plotinus / medieval mysticism study.</p>' : ''}
-    <label class="f"><span>Status</span></label>
-    <div class="radios" style="margin-top:-8px">${IDEA_STATUS.map(([v, l]) => `<label><input type="radio" name="status" value="${v}" ${i.status === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
-    <label class="f"><span>My notes</span><textarea name="mine" placeholder="Next step, sources to find, where this could go…">${esc(i.mine || '')}</textarea></label>
-    ${link ? `<a class="btn sec" href="${link}" style="margin-bottom:12px">Open note in Obsidian ↗</a>` : ''}`,
-    f => { i.status = f.status || 'seed'; i.mine = f.mine.trim(); });
-}
-function importIdeas(d) {
-  if (!d || !['life-admin-essay-ideas', 'life-admin-sync'].includes(d.kind) || !Array.isArray(d.ideas)) throw new Error('bad');
-  let courseMsg = '';
-  if (d.course) {
-    // A different course replaces the old one's progress (ticks, assignment statuses, plan shifts).
-    if (!S.course || S.course.title !== d.course.title) S.cstate = { done: {}, offset: 0, asg: {}, have: {} };
-    S.course = d.course; S.study.syncAt = d.generated; courseMsg = ` · ${d.course.title.split(':')[0]}: ${d.course.weeks.length} weeks`;
+function viewColours() {
+  const t = today(), at = ui.colourAt || t, d = parse(at), y = d.getFullYear(), m = d.getMonth(), mode = ui.colourSeg;
+  let title, body, next;
+  if (mode === 'week') {
+    const ws = weekStart(at), days = weekDays(ws);
+    title = ws === weekStart(t) ? 'This week' : `${days[0].slice(8) * 1} ${parse(ws).toLocaleDateString(undefined, { month: 'short' })} – ${days[6].slice(8) * 1} ${parse(days[6]).toLocaleDateString(undefined, { month: 'short' })}`;
+    next = addDays(ws, 7) <= t;
+    body = `<div class="wkc">${days.map(x => `<button data-a="moodDay" data-d="${x}" ${x > t ? 'disabled' : ''} class="${x === t ? 'now' : ''}" style="${swStyle(x)}" aria-label="${parse(x).toLocaleDateString(undefined, { weekday: 'long' })}${moodOf(x) ? ', ' + moodOf(x)[1] : ''}"><b>${parse(x).toLocaleDateString(undefined, { weekday: 'narrow' })}</b>${x.slice(8) * 1}</button>`).join('')}</div>${colourSummary(ws, days[6])}
+      ${days.some(x => S.moods[x]) ? `<ul class="list" style="margin-top:8px">${days.filter(x => S.moods[x]).reverse().map(x => `<li class="tap" data-a="moodDay" data-d="${x}"><span class="dot" style="${swStyle(x)}"></span><div class="grow"><div class="t">${fmtDate(x)}: ${moodOf(x)[1].toLowerCase()}</div>${S.moods[x].note ? `<div class="s">${esc(S.moods[x].note)}</div>` : ''}</div></li>`).join('')}</ul>` : ''}`;
+  } else if (mode === 'year') {
+    title = y; next = y < parse(t).getFullYear();
+    body = `<div class="yr">${[...Array(12)].map((_, i) => `<button data-a="colourMonth" data-d="${y}-${pad(i + 1)}-01" ${`${y}-${pad(i + 1)}` > monthKey(t) ? 'disabled' : ''}><b>${new Date(y, i, 1).toLocaleDateString(undefined, { month: 'short' })}</b>${monthGrid(y, i, true)}</button>`).join('')}</div>${colourSummary(`${y}-01-01`, `${y}-12-31`)}`;
+  } else {
+    title = monthName(monthKey(at)); next = monthKey(at) < monthKey(t);
+    body = monthGrid(y, m) + colourSummary(`${monthKey(at)}-01`, `${monthKey(at)}-31`);
   }
-  let added = 0, updated = 0;
-  for (const n of d.ideas) {
-    const old = S.ideas.find(x => x.key === n.key);
-    if (old) { Object.assign(old, { ...n, status: old.status, mine: old.mine }); updated++; }
-    else { S.ideas.push({ ...n, status: 'seed', mine: '' }); added++; }
+  return seg('colourSeg', [['week', 'Week'], ['month', 'Month'], ['year', 'Year']], 'sm') +
+    `<div class="row between navrow"><button class="link" data-a="colourNav" data-v="-1">‹ Earlier</button><strong>${title}</strong><button class="link" data-a="colourNav" data-v="1" ${next ? '' : 'style="visibility:hidden"'}>Later ›</button></div>
+    <section class="card">${body}</section>
+    <p class="small muted">Tap any day to add, change or remove its colour. Today's colour also tints the sea.</p>`;
+}
+
+// ---------- THE SEA ----------
+// Lives outside #app so re-rendering a screen never restarts the animations; only classes change.
+let seaKey = '';
+function updateSea() {
+  const sea = $('#sea'), t = today(), m = moodOf(t);
+  sea.hidden = !['today', 'habits'].includes(ui.tab);
+  document.documentElement.style.setProperty('--day', m ? m[2] : 'var(--water)');
+  const key = S.habits.map(h => h.id + h.cr + petName(h)).join();
+  if (key !== seaKey) {
+    seaKey = key;
+    const n = S.habits.length, w = Math.min(17, 88 / Math.max(n, 1));
+    const room = gap => Math.max(0, Math.min(38, gap - w / 2 - 2)).toFixed(1); // how far it can swim before the edge
+    $('#swim').innerHTML = S.habits.map((h, i) => { const x = (i + 0.5) * 100 / n; return `<div class="sl" data-h="${h.id}" style="left:${x}%;--w:${w}cqw;--lift:${[-80, -42, -96, -58, -74, -36, -90, -52][i % 8]}px;${i % 2 ? `--r:-${room(x)}cqw;--l:${room(100 - x)}cqw;--f:-1` : `--r:${room(100 - x)}cqw;--l:-${room(x)}cqw;--f:1`};--dur:${[26, 19, 23, 32, 22, 17, 28, 20][i % 8]}s;--dy:${[7, 9, 6, 8, 10, 7, 9, 6][i % 8]}s"><div class="up"><div class="sw"><div class="dr"><div class="fl"><div class="bo">${creature(h.cr)}</div></div><b>${esc(petName(h))}</b></div></div></div></div>`; }).join('');
   }
-  S.study.vault = d.vault; S.study.ideasAt = d.generated;
-  return `Imported ${added + updated} essay ideas${courseMsg}`;
+  let awake = 0;
+  S.habits.forEach(h => { const on = habitDone(h, t), el = $(`.sl[data-h="${h.id}"]`); if (on) awake++; el.classList.toggle('awake', on); el.querySelector('svg').classList.toggle('awake', on); });
+  sea.classList.toggle('all', awake > 0 && awake === S.habits.length);
 }
 
 // ---------- GYM ----------
@@ -1591,6 +1584,7 @@ function ensureFit() {
   if (!S.gym.templates) { S.gym.templates = MY_PPL(); S.gym.planV = PLAN_V; }
   if (!S.gym.other) S.gym.other = [];
   if (!S.focus) S.focus = {};
+  if (!S.habits) S.habits = HABITS0();
   if (!S.body.weights) S.body.weights = [{ date: today(), kg: 79.8 }];
 }
 
@@ -1670,23 +1664,12 @@ function weekStatsFor(ws) {
   const avgK = sums.length ? sums.reduce((a, x) => a + x.kcal, 0) / sums.length : 0;
   const pDays = sums.filter(x => x.p >= t.p * 0.95).length;
   const wNow = avgWeight(end, 7), wPrev = avgWeight(addDays(ws, -1), 7);
-  // money
-  const spent = S.expenses.filter(e => inWk(e.date));
-  const total = spent.reduce((a, e) => a + e.amount, 0);
-  const cats = {}; spent.forEach(e => cats[e.cat] = (cats[e.cat] || 0) + e.amount);
-  const topCat = Object.entries(cats).sort((a, b) => b[1] - a[1])[0];
-  const prev4 = [1, 2, 3, 4].map(k => S.expenses.filter(e => e.date >= addDays(ws, -7 * k) && e.date <= addDays(ws, -7 * k + 6)).reduce((a, e) => a + e.amount, 0));
-  const usual = prev4.filter(x => x > 0).length ? prev4.reduce((a, x) => a + x, 0) / prev4.filter(x => x > 0).length : 0;
-  // study
-  const ticks = Object.values(S.cstate.done).filter(v => typeof v === 'string' && inWk(v)).length;
-  const ses = PLOTINUS.sessions.find(x => inWk(x.date));
-  const asgDueWk = C() ? C().assignments.filter(a => inWk(asgDue(a))) : [];
   // piano, work, tasks
   const plog = S.pieces.flatMap(p => p.log.filter(l => inWk(l.date)).map(l => ({ ...l, p })));
   const shifts = S.shifts.filter(s => inWk(s.date));
   const tasksDone = S.tasks.filter(x => x.done && x.doneAt && inWk(x.doneAt.slice(0, 10))).length;
   const overdue = S.tasks.filter(x => !x.done && x.due && x.due < today()).length;
-  return { ws, we, days, gym, other, runs, prs, logged, avgP, avgK, pDays, t, wNow, wPrev, total, topCat, usual, ticks, ses, asgDueWk, plog, shifts, tasksDone, overdue };
+  return { ws, we, days, gym, other, runs, prs, logged, avgP, avgK, pDays, t, wNow, wPrev, plog, shifts, tasksDone, overdue };
 }
 function reviewSuggestions(st) {
   const out = [];
@@ -1696,13 +1679,8 @@ function reviewSuggestions(st) {
   else if (st.pDays < 5) out.push(`Hit ${st.t.p} g protein on 5+ days: plan a daily high-protein snack`);
   const adv = weightAdvice();
   if (/Try (adding|about 150 kcal a day less)/.test(adv)) out.push(adv.replace(/^You're gaining about [\d.]+ kg a month, /, '').replace(/^./, c => c.toUpperCase()));
-  if (C()) {
-    const fw = focusWeek();
-    if (fw && calWeek() > fw.n) out.push(`Finish course week ${fw.n} (${fw.title}) or push the plan back`);
-    C().assignments.filter(a => asgDue(a) >= nws && asgDue(a) <= addDays(nws, 6) && !['sent', 'assessed'].includes(asgStatus(a))).forEach(a => out.push(`Write A${a.n}: ${a.title} (due ${fmtDate(asgDue(a))})`));
-  }
-  const nextSes = PLOTINUS.sessions.find(x => x.date >= nws && x.date <= addDays(nws, 6) && x.label !== 'Catch-up');
-  if (nextSes && !S.study.read[nextSes.date]) out.push(`Read Plotinus ${nextSes.label.toLowerCase()} before Friday`);
+  S.habits.map(h => [h, habitCount(h, st.ws)]).filter(([h, c]) => h.auto !== 'gym' && c < h.goal).sort((a, b) => a[1] / a[0].goal - b[1] / b[0].goal).slice(0, 2)
+    .forEach(([h, c]) => out.push(`${h.name} on ${Math.min(h.goal, c + 2)} days${c ? ` (${c} this week)` : ''}`));
   S.pieces.filter(p => curStage(p) && !st.plog.some(l => l.p === p)).forEach(p => out.push(`Practise ${p.title} at least 3 times`));
   if (st.overdue) out.push(`Clear ${st.overdue} overdue to-do${st.overdue > 1 ? 's' : ''}`);
   return out.slice(0, 6);
@@ -1712,7 +1690,6 @@ const DAY_CODES = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
 function nextDayFrom(d, days) { for (let i = 0; i < 7; i++) { const x = addDays(d, i); if (days.includes(parse(x).getDay())) return x; } return d; }
 function remindersForm() {
   const r = S.settings.reminders || { reviewTime: '18:00', readTime: '09:00', readDays: 'weekdays' };
-  const courseEnd = C() ? addDays(cWeekStart(C().weeks.length), 6) : '';
   openSheet('Phone reminders', `
     <p class="small muted" style="margin-top:-6px">These go into your Calendar as repeating events with an alert, so your phone notifies you even when the app is closed. Pick the calendar on the Add screen, then tap <b>Add All</b>.</p>
     <div class="group-h">🗓️ Sunday weekly review</div>
@@ -1724,7 +1701,7 @@ function remindersForm() {
       <label class="f"><input name="readTime" type="time" value="${r.readTime}"></label>
       <label class="f"><select name="readDays"><option value="weekdays" ${r.readDays === 'weekdays' ? 'selected' : ''}>Weekdays</option><option value="daily" ${r.readDays === 'daily' ? 'selected' : ''}>Every day</option></select></label>
     </div>
-    <p class="small muted">${courseEnd ? `Stops after ${esc(C().title.split(':')[0])} ends (${fmtDate(courseEnd)}).` : 'Keeps going until you delete it in Calendar.'} To change a time later, delete the old event in Calendar and add it again here.</p>`,
+    <p class="small muted">Both keep going until you delete them in Calendar. To change a time later, delete the old event in Calendar and add it again here.</p>`,
     f => {
       S.settings.reminders = { reviewTime: f.reviewTime, readTime: f.readTime, readDays: f.readDays };
       const evs = [], plus = (t, m) => { const x = (toMin(t) + m) % 1440; return `${pad(Math.floor(x / 60))}:${pad(x % 60)}`; };
@@ -1732,9 +1709,8 @@ function remindersForm() {
         notes: "Open Life Admin → Today → Week in review. See how the week went and pick next week's focus.", rrule: 'FREQ=WEEKLY;BYDAY=SU', alarms: ['PT0M'] });
       if (f.read) {
         const days = f.readDays === 'daily' ? [0, 1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5];
-        const until = courseEnd ? `;UNTIL=${courseEnd.replace(/-/g, '')}T235959` : '';
-        evs.push({ key: `rem-read-${f.readTime}-${f.readDays}`, title: `📖 Reading time${C() ? ': ' + C().title.split(':')[0] : ''}`, date: nextDayFrom(today(), days), start: f.readTime, end: plus(f.readTime, 60),
-          notes: "This week's reading and Greek passage are in Life Admin → Study → Reading.", rrule: `FREQ=WEEKLY;BYDAY=${days.map(d => DAY_CODES[d]).join(',')}${until}`, alarms: ['PT0M'] });
+        evs.push({ key: `rem-read-${f.readTime}-${f.readDays}`, title: '📖 Reading time', date: nextDayFrom(today(), days), start: f.readTime, end: plus(f.readTime, 60),
+          notes: 'Tick Read in Life Admin → Habits when you are done.', rrule: `FREQ=WEEKLY;BYDAY=${days.map(d => DAY_CODES[d]).join(',')}`, alarms: ['PT0M'] });
       }
       if (!evs.length) { toast('Tick at least one reminder'); return false; }
       setTimeout(() => addToCalendar(evs, 'Reminders'), 60);
@@ -1754,18 +1730,18 @@ function viewReview() {
   <div class="row between" style="margin:-4px 0 4px"><button class="link" data-a="reviewWeek" data-v="-7">‹ Earlier</button><button class="link" data-a="reviewWeek" data-v="7" ${nws > today() ? 'style="visibility:hidden"' : ''}>Later ›</button></div>
   ${prevFocus.length ? `<section class="card"><h2>Your focus for this week</h2>${prevFocus.map(f => `<div class="small" style="margin:4px 0">🎯 ${esc(f)}</div>`).join('')}</section>` : ''}
   <section class="card"><h2>Body</h2>
-    ${row('🏋️', `${st.gym.length} gym session${st.gym.length === 1 ? '' : 's'}${st.other.length ? ` + ${st.other.length} other workout${st.other.length > 1 ? 's' : ''}` : ''}`, st.prs.length ? `New bests: ${st.prs.map(esc).join(', ')} 💪` : (st.gym.length ? 'Aim: 3 a week' : 'Aim: 3 a week, alternating A and B'), st.gym.length >= 3)}
+    ${row('🏋️', `${st.gym.length} gym session${st.gym.length === 1 ? '' : 's'}${st.other.length ? ` + ${st.other.length} other workout${st.other.length > 1 ? 's' : ''}` : ''}`, st.prs.length ? `New bests: ${st.prs.map(esc).join(', ')} 💪` : (st.gym.length ? 'Aim: 3 a week' : 'Aim: 3 a week'), st.gym.length >= 3)}
     ${row('🍽️', st.logged.length ? `Protein ${r0(st.avgP)} g a day on average (target ${st.t.p})` : 'No food logged', st.logged.length ? `Hit the target on ${st.pDays} of ${st.logged.length} logged day${st.logged.length > 1 ? 's' : ''} · ${r0(st.avgK).toLocaleString()} kcal average (target ${st.t.kcal.toLocaleString()})` : 'Log food to see your averages', st.logged.length ? st.pDays >= 5 : undefined)}
     ${row('⚖️', st.wNow ? `Weight ${fmtKg(Math.round(st.wNow * 10) / 10)} (weekly average)` : 'No weigh-ins', st.wNow && st.wPrev ? `${st.wNow - st.wPrev >= 0 ? '+' : ''}${(st.wNow - st.wPrev).toFixed(1)} kg on the week before. Aim: about +0.25 kg a week` : 'Weigh in a few mornings to track the trend')}
     ${st.runs.length ? row('🏃', `${st.runs.length} run${st.runs.length > 1 ? 's' : ''} · ${fmtDist(st.runs.reduce((a, r) => a + r.dist, 0))}`) : ''}
   </section>
-  <section class="card"><h2>Mind</h2>
-    ${C() ? row('🕯️', `${st.ticks} course item${st.ticks === 1 ? '' : 's'} ticked off`, st.asgDueWk.length ? st.asgDueWk.map(a => `A${a.n} ${ASG_STATUS.find(x => x[0] === asgStatus(a))[1].toLowerCase()}`).join(' · ') : '') : ''}
-    ${st.ses && st.ses.label !== 'Catch-up' ? row('📜', `Plotinus ${st.ses.label.toLowerCase()}`, S.study.read[st.ses.date] ? 'Read ✓' : 'Not marked as read', !!S.study.read[st.ses.date]) : ''}
-    ${S.pieces.length ? row('🎹', st.plog.length ? `Piano: ${st.plog.length} session${st.plog.length > 1 ? 's' : ''}, ${st.plog.reduce((a, l) => a + (l.mins || 0), 0)} min` : 'No piano practice logged', '', st.plog.length >= 3) : ''}
+  <section class="card"><h2>Habits</h2>
+    ${S.habits.map(h => { const c = habitCount(h, ws); return `<div class="wk"><div class="ic">${creature(h.cr, 'mini' + (c ? ' awake' : ''))}</div><div class="grow"><div class="t">${esc(h.name)}</div><div class="s muted">${c} of ${h.goal} days</div></div>${c >= h.goal ? '<span class="pill good">✓</span>' : ''}</div>`; }).join('')}
+    <div class="wkc" style="margin-top:10px">${weekDays(ws).map(x => `<button data-a="moodDay" data-d="${x}" ${x > today() ? 'disabled' : ''} style="${swStyle(x)}" aria-label="Colour for ${fmtDate(x)}"><b>${parse(x).toLocaleDateString(undefined, { weekday: 'narrow' })}</b>${x.slice(8) * 1}</button>`).join('')}</div>
+    ${colourSummary(ws, st.we)}
   </section>
-  <section class="card"><h2>Money & work</h2>
-    ${row('💸', `Spent ${money(st.total)}`, `${st.topCat ? `Most on ${esc(st.topCat[0])} (${money(st.topCat[1])})` : ''}${st.usual ? `${st.topCat ? ' · ' : ''}usual week ≈ ${money(Math.round(st.usual))}` : ''}`)}
+  <section class="card"><h2>Work & piano</h2>
+    ${S.pieces.length ? row('🎹', st.plog.length ? `Piano: ${st.plog.length} session${st.plog.length > 1 ? 's' : ''}, ${st.plog.reduce((a, l) => a + (l.mins || 0), 0)} min` : 'No piano practice logged', '', st.plog.length >= 3) : ''}
     ${row('☕', st.shifts.length ? `${st.shifts.length} shift${st.shifts.length > 1 ? 's' : ''} · ${fmtHours(st.shifts.reduce((a, s) => a + shiftHours(s), 0))}` : 'No shifts')}
     ${row('✅', `${st.tasksDone} to-do${st.tasksDone === 1 ? '' : 's'} done`, st.overdue ? `${st.overdue} overdue` : '')}
   </section>
@@ -1787,7 +1763,7 @@ function focusTodayRow() {
   return rows.join('');
 }
 
-const VIEWS = { today: viewToday, money: viewMoney, food: viewFood, study: viewStudy, life: viewLife, review: viewReview };
+const VIEWS = { today: viewToday, habits: viewHabits, food: viewFood, life: viewLife, review: viewReview };
 
 // ---------- sheet (forms) ----------
 let sheetSubmit = null;
@@ -1810,49 +1786,6 @@ $('#sheet').addEventListener('submit', e => {
   fd._form = e.target;
   if (sheetSubmit && sheetSubmit(fd) !== false) { save(); closeSheet(); render(); }
 });
-
-const catOptions = sel => S.settings.categories.map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('');
-
-function expenseForm(e) {
-  const isNew = !e;
-  e = e || { date: today(), amount: '', cat: S.settings.categories[0], note: '' };
-  openSheet(isNew ? 'Log expense' : 'Edit expense', `
-    <label class="f"><span>Amount</span><input name="amount" type="number" inputmode="decimal" step="0.01" min="0" required value="${e.amount}" ${isNew ? 'autofocus' : ''}></label>
-    <label class="f"><span>Category</span><select name="cat">${catOptions(e.cat)}</select></label>
-    <label class="f"><span>What for</span><input name="note" value="${esc(e.note)}" placeholder="e.g. Trader Joe's, lunch with Alex"></label>
-    <label class="f"><span>Date</span><input name="date" type="date" value="${e.date}" required></label>`,
-    f => {
-      const amt = parseFloat(f.amount); if (!(amt > 0)) { toast('Enter an amount'); return false; }
-      if (isNew) S.expenses.push({ id: uid(), date: f.date, amount: amt, cat: f.cat, note: f.note.trim() });
-      else Object.assign(e, { date: f.date, amount: amt, cat: f.cat, note: f.note.trim() });
-      if (isNew) toast(`Logged ${money2(amt)}`);
-    }, { del: isNew ? null : () => { S.expenses = S.expenses.filter(x => x !== e); } });
-}
-
-function billForm(b) {
-  const isNew = !b;
-  b = b || { name: '', amount: '', freq: 'monthly', next: today(), autopay: false, kind: 'bill' };
-  const freqs = [['weekly', 'Weekly'], ['biweekly', 'Every 2 weeks'], ['monthly', 'Monthly'], ['quarterly', 'Every 3 months'], ['yearly', 'Yearly']];
-  openSheet(isNew ? 'New bill or subscription' : 'Edit ' + esc(b.name), `
-    <div class="seg" style="margin-top:0">
-      <label style="flex:1"><input type="radio" name="kind" value="bill" ${b.kind !== 'sub' ? 'checked' : ''} hidden><span class="segl">Bill</span></label>
-      <label style="flex:1"><input type="radio" name="kind" value="sub" ${b.kind === 'sub' ? 'checked' : ''} hidden><span class="segl">Subscription</span></label>
-    </div>
-    <label class="f"><span>Name</span><input name="name" value="${esc(b.name)}" required placeholder="Rent, Phone, Spotify…" ${isNew ? 'autofocus' : ''}></label>
-    <div class="f2">
-      <label class="f"><span>Amount</span><input name="amount" type="number" inputmode="decimal" step="0.01" min="0" required value="${b.amount}"></label>
-      <label class="f"><span>How often</span><select name="freq">${freqs.map(([v, l]) => `<option value="${v}" ${v === b.freq ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-    </div>
-    <label class="f"><span>Next due date</span><input name="next" type="date" value="${b.next}" required></label>
-    <label class="chk"><input type="checkbox" name="autopay" ${b.autopay ? 'checked' : ''}> Autopay (log it automatically on the due date)</label>
-    ${isNew ? '' : calBtn('calBill', S.cal[billEvent(b).key] ? 'Add to Calendar again' : 'Add to Calendar (repeats)', `data-id="${b.id}"`)}`,
-    f => {
-      const amt = parseFloat(f.amount); if (!(amt >= 0)) return false;
-      const data = { name: f.name.trim(), amount: amt, freq: f.freq, next: f.next, anchor: parse(f.next).getDate(), autopay: !!f.autopay, kind: f.kind };
-      if (isNew) S.bills.push({ id: uid(), ...data }); else Object.assign(b, data);
-      runAutopay();
-    }, { del: isNew ? null : () => { S.bills = S.bills.filter(x => x !== b); } });
-}
 
 function runForm(r) {
   const isNew = !r;
@@ -1912,21 +1845,15 @@ function finishTripForm() {
   const newOnes = done.filter(g => !S.pantry.some(p => p.name.toLowerCase() === g.name.toLowerCase()));
   openSheet('Finish shopping trip', `
     <p class="muted small" style="margin-top:-6px">${done.length} item${done.length === 1 ? '' : 's'} checked off. Unchecked items stay on the list.</p>
-    <div class="f2">
-      <label class="f"><span>Total spent</span><input name="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Optional" autofocus></label>
-      <label class="f"><span>Store</span><input name="store" placeholder="e.g. Trader Joe's"></label>
-    </div>
     ${newOnes.length ? `<label class="chk"><input type="checkbox" name="toPantry"> Also add ${newOnes.length} new item${newOnes.length === 1 ? '' : 's'} to pantry</label>` : ''}`,
     f => {
-      const amt = parseFloat(f.amount);
-      if (amt > 0) S.expenses.push({ id: uid(), date: today(), amount: amt, cat: S.settings.categories.includes('Groceries') ? 'Groceries' : S.settings.categories[0], note: f.store.trim() || 'Groceries' });
       for (const g of done) {
         const p = S.pantry.find(x => x.name.toLowerCase() === g.name.toLowerCase());
         if (p) p.status = 'ok';
         else if (f.toPantry) S.pantry.push({ id: uid(), name: g.name, aisle: g.aisle, status: 'ok', exp: '' });
       }
       S.grocery = S.grocery.filter(g => !g.done);
-      toast(amt > 0 ? `Trip logged · ${money2(amt)}` : 'List cleared, pantry restocked');
+      toast('List cleared, pantry restocked');
     }, { ok: 'Done' });
 }
 
@@ -1978,11 +1905,7 @@ function settingsForm() {
   const st = S.settings;
   openSheet('Settings', `
     <label class="f"><span>Your name</span><input name="name" value="${esc(st.name)}" placeholder="For the greeting"></label>
-    <div class="f2">
       <label class="f"><span>Distance unit</span><select name="unit"><option value="mi" ${st.unit === 'mi' ? 'selected' : ''}>Miles</option><option value="km" ${st.unit === 'km' ? 'selected' : ''}>Kilometers</option></select></label>
-      <label class="f"><span>Currency symbol</span><input name="currency" value="${esc(st.currency)}" maxlength="3"></label>
-    </div>
-    <label class="f"><span>Spending categories (one per line)</span><textarea name="cats" rows="6">${esc(st.categories.join('\n'))}</textarea></label>
     <div class="card" style="margin:4px 0 14px">
       <h2>Backup</h2>
       <p class="small muted" style="margin:0 0 10px">Your data lives only on this phone. Export a backup now and then (saves to Files). Restore it here if you ever lose it.</p>
@@ -1991,24 +1914,15 @@ function settingsForm() {
     </div>
     <button type="button" class="btn sec block" data-a="reminders" style="margin-bottom:12px">🔔 Phone reminders</button>
     <button type="button" class="btn danger block" data-a="reset" style="margin-bottom:12px">Erase all data</button>`,
-    f => {
-      const cats = f.cats.split('\n').map(s => s.trim()).filter(Boolean);
-      Object.assign(st, { name: f.name.trim(), unit: f.unit, currency: f.currency.trim() || '$', categories: cats.length ? cats : DEFAULTS().settings.categories });
-    });
+    f => { Object.assign(st, { name: f.name.trim(), unit: f.unit }); });
 }
 
 // ---------- actions ----------
 const byId = (arr, id) => arr.find(x => x.id === id);
 const ACTIONS = {
-  goto: el => go(el.dataset.v, el.dataset.s ? { study: 'studySeg', life: 'lifeSeg', food: 'foodSeg', money: 'moneySeg' }[el.dataset.v] : null, el.dataset.s),
+  goto: el => go(el.dataset.v, el.dataset.s ? { life: 'lifeSeg', food: 'foodSeg' }[el.dataset.v] : null, el.dataset.s),
   seg: el => { ui[el.dataset.k] = el.dataset.v; render(); },
   settings: settingsForm,
-  addExpense: () => expenseForm(),
-  editExpense: el => expenseForm(byId(S.expenses, el.dataset.id)),
-  month: el => { const [y, m] = ui.month.split('-').map(Number); const d = new Date(y, m - 1 + Number(el.dataset.v), 1); ui.month = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; render(); },
-  addBill: () => billForm(),
-  editBill: el => billForm(byId(S.bills, el.dataset.id)),
-  paybill: el => { payBill(byId(S.bills, el.dataset.id)); save(); render(); },
   addRun: () => runForm(),
   editRun: el => runForm(byId(S.runs, el.dataset.id)),
   quickGrocery: () => { ui.foodSeg = 'list'; go('food'); setTimeout(() => $('[data-form=grocery] input').focus(), 50); },
@@ -2044,22 +1958,9 @@ const ACTIONS = {
   logPractice: el => practiceForm(el.dataset.id),
   setTarget: el => { const st = $('#sheetForm [name=start]').value || today(); $('#sheetForm [name=target]').value = addDays(st, 7 * Number(el.dataset.v)); },
   setMins: el => { $('#sheetForm [name=mins]').value = el.dataset.v; },
-  readCh: el => { const d = el.dataset.d; S.study.read[d] = !S.study.read[d]; save(); render(); if (S.study.read[d]) toast('Chapter read ✓'); },
-  chair: el => { const d = el.dataset.d; S.study.chair[d] = !S.study.chair[d]; save(); render(); },
-  bgRead: el => { const i = el.dataset.i; S.study.bg[i] = !S.study.bg[i]; save(); render(); },
-  openIdea: el => ideaForm(S.ideas.find(i => i.key === el.dataset.id)),
-  citem: el => { const w = C().weeks.find(x => x.n === Number(el.dataset.w)); const it = w.items[Number(el.dataset.i)]; const k = itemKey(w, it); S.cstate.done[k] = S.cstate.done[k] ? false : today(); save(); render(); if (S.cstate.done[k] && weekDone(w)) toast(`Week ${w.n} done ✓`); },
-  shiftPlan: el => { S.cstate.offset = Math.max(0, (S.cstate.offset || 0) + Number(el.dataset.v)); save(); render(); toast(Number(el.dataset.v) > 0 ? 'Plan pushed back a week' : 'Shift undone'); },
-  haveBook: el => { S.cstate.have[el.dataset.t] = 'yes'; save(); render(); },
-  openAsg: el => asgForm(C().assignments.find(a => a.n === Number(el.dataset.n))),
   calShifts: () => addToCalendar(newOrAll(upcomingShifts().map(shiftEvent)).list, 'Shifts'),
   calShift: el => { addToCalendar([shiftEvent(byId(S.shifts, el.dataset.id))], 'Shift'); closeSheet(); },
-  calPlotinus: () => addToCalendar(newOrAll(PLOTINUS.sessions.filter(s => s.date >= today()).map(sessionEvent)).list, 'Plotinus reading group'),
-  calAsgs: () => addToCalendar(newOrAll(openAsgEvents()).list, 'Assignment due dates'),
-  calAsg: el => { addToCalendar([asgEvent(C().assignments.find(a => a.n === Number(el.dataset.n)))], 'Assignment'); closeSheet(); },
   calTasks: () => addToCalendar(newOrAll(S.tasks.filter(x => !x.done && x.due && x.due >= today()).map(taskEvent)).list, 'To-dos'),
-  calBills: () => addToCalendar(newOrAll(S.bills.map(billEvent)).list, 'Bills'),
-  calBill: el => { addToCalendar([billEvent(byId(S.bills, el.dataset.id))], 'Bill'); closeSheet(); },
   quickFood: () => { ui.foodSeg = 'eat'; ui.foodDay = today(); go('food'); foodAddSheet('saved'); },
   quickGym: () => { ui.lifeSeg = 'gym'; go('life'); },
   startWorkout: el => { if (G().active && !confirm('A workout is already in progress. Replace it?')) return; startWorkout(el.dataset.t); },
@@ -2071,6 +1972,26 @@ const ACTIONS = {
   exHistory: el => exHistoryForm(el.dataset.n),
   openSession: el => sessionForm(G().sessions.find(s => s.id === el.dataset.id)),
   editTemplates: templatesForm,
+  habit: el => {
+    const h = S.habits.find(x => x.id === el.dataset.h), d = el.dataset.d, on = !habitDone(h, d);
+    (S.habitLog[d] = S.habitLog[d] || {})[h.id] = on;
+    save(); render();
+    if (on && d === today() && S.habits.every(x => habitDone(x, d))) toast('All done today. Rest easy 🌊');
+    else if (on && habitCount(h, weekStart(d)) === h.goal) toast(`${h.name}: ${h.goal} of ${h.goal}, week goal met`);
+    else if (on && d === today()) toast(`${petName(h)} woke up`);
+  },
+  openHabits: () => { ui.habitWs = null; go('habits', 'habitSeg', 'habits'); },
+  habitWeek: el => { ui.habitWs = el.dataset.w || addDays(ui.habitWs || weekStart(today()), Number(el.dataset.v)); render(); if (el.dataset.w) window.scrollTo(0, 0); },
+  editHabits: habitsForm,
+  openColours: () => { ui.colourAt = null; go('habits', 'habitSeg', 'colours'); },
+  moodPick: el => { S.moods[today()] = { m: el.dataset.m, note: '' }; save(); render(); },
+  moodDay: el => moodForm(el.dataset.d),
+  colourMonth: el => { ui.colourAt = el.dataset.d; ui.colourSeg = 'month'; render(); },
+  colourNav: el => {
+    const at = ui.colourAt || today(), n = Number(el.dataset.v), first = monthKey(at) + '-01';
+    const to = ui.colourSeg === 'week' ? addDays(at, 7 * n) : addMonths(first, ui.colourSeg === 'year' ? 12 * n : n);
+    ui.colourAt = to > today() ? today() : to; render();
+  },
   pastWorkout: pastWorkoutForm,
   addOther: () => otherForm(),
   editOther: el => otherForm(G().other.find(o => o.id === el.dataset.id)),
@@ -2134,21 +2055,12 @@ document.addEventListener('click', e => {
   if (fn) { e.preventDefault(); fn(el); }
 });
 document.addEventListener('change', e => {
-  if (e.target.dataset.a === 'importIdeas' && e.target.files[0]) {
-    const r = new FileReader();
-    r.onload = () => {
-      try { const msg = importIdeas(JSON.parse(r.result)); save(); render(); toast(msg); }
-      catch (err) { toast("That isn't a file from Sync Obsidian"); }
-    };
-    r.readAsText(e.target.files[0]);
-    return;
-  }
   if (e.target.dataset.a !== 'import' || !e.target.files[0]) return;
   const r = new FileReader();
   r.onload = () => {
     try {
       const d = JSON.parse(r.result);
-      if (!d || !d.settings || !Array.isArray(d.expenses)) throw new Error('bad');
+      if (!d || !d.settings || !Array.isArray(d.tasks)) throw new Error('bad');
       if (!confirm('Replace everything in the app with this backup?')) return;
       S = merge(d);
       save(); closeSheet(); render(); toast('Backup restored');
@@ -2201,10 +2113,9 @@ document.head.appendChild(segStyle);
 // refresh "today" when reopened on a new day
 let lastDay = today();
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && today() !== lastDay) { lastDay = today(); ui.month = monthKey(lastDay); runAutopay(); render(); }
+  if (document.visibilityState === 'visible' && today() !== lastDay) { lastDay = today(); render(); }
 });
 
-runAutopay();
 render();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
